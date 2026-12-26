@@ -1,8 +1,9 @@
-# Visual-Dart-3.1-
 <!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d12">
 <title>VISUAL DART — by Tyler</title>
@@ -86,7 +87,7 @@ video{object-fit:contain;touch-action:manipulation}
     <img id="brandLogo" width="52" height="52" alt="Visual Dart Logo" src="data:image/jpeg;base64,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">
     <div><strong>VISUAL DART</strong><small>BY TYLER · WEB APP</small></div>
   </div>
-  <span class="tag">VERSION 3.1 · CAM</span>
+  <span class="tag">VERSION 3.4 · CAM</span>
 </header>
 
 <main>
@@ -201,9 +202,14 @@ video{object-fit:contain;touch-action:manipulation}
         <button class="btn" style="flex:1" onclick="captureBaseline()">Board-Referenz aufnehmen</button>
         <button class="btn primary" style="flex:1" onclick="analyseFrame(false)">Treffer erkennen</button>
       </div>
-      <label class="checkboxrow" style="margin-top:10px">
-        <input type="checkbox" id="autoScan"> Auto-Scan alle 1,5 s (nur nach Referenzaufnahme nutzen)
+      <label style="display:block;margin-top:10px"><span class="label">Erfassung</span>
+        <select id="mode" class="field" onchange="setMode(this.value)">
+          <option value="manual">Manuell (Knopf „Treffer erkennen“)</option>
+          <option value="suggest">Auto-Vorschlag (ich bestätige)</option>
+          <option value="auto">Automatisch erkennen und eintragen</option>
+        </select>
       </label>
+      <button class="btn ghost" style="width:100%;margin-top:8px" onclick="camUndo()">↶ Letzten Wurf rückgängig</button>
       <p class="tiny">Liegt der Vorschlag daneben, tippe im Videobild auf die Dartspitze. Licht, Schatten, schräger Blick oder verdeckte Darts können Korrekturen nötig machen.</p>
       <div id="analysisStatus" class="status" style="margin-top:10px">Noch keine Analyse. Hinweis: Browser-Differenzanalyse ist eine Hilfsfunktion – bei Schatten oder schrägem Winkel Ergebnis kurz prüfen.</div>
       <div class="row" style="margin-top:10px">
@@ -220,7 +226,7 @@ video{object-fit:contain;touch-action:manipulation}
       <p>Stimme, Sprache, Spieler und Runden-Animation anpassen.</p>
     </div>
     <div class="card stack">
-      <label><span class="label">Spielernamen (mit Komma trennen)</span><input id="names" class="field" value="Tyler, Spieler 2"></label>
+      <label><span class="label">Spielernamen (mit Komma trennen)</span><input id="names" maxlength="100" autocomplete="off" class="field" value="Tyler, Spieler 2"></label>
       <label><span class="label">Ansage-Sprache</span>
         <select id="lang" class="field" onchange="populateVoices()">
           <option value="de-DE">Deutsch</option>
@@ -242,6 +248,7 @@ video{object-fit:contain;touch-action:manipulation}
       <label class="checkboxrow"><input type="checkbox" id="roundAnimation" checked> Runden-Zusammenfassung nach drei Darts anzeigen</label>
       <button class="btn primary" onclick="saveSettings()">Einstellungen speichern</button>
       <button class="btn" onclick="sayScoreTest()">🔊 Weibliche Stimme testen</button>
+      <button class="btn ghost" onclick="wipeData()">🗑️ Alle gespeicherten Daten löschen</button>
     </div>
   </section>
 </main>
@@ -266,6 +273,8 @@ video{object-fit:contain;touch-action:manipulation}
 
 <script>
 const $ = id => document.getElementById(id);
+/* Einbetten in fremde Seiten verhindern */
+if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw Error('Einbetten nicht erlaubt'); }
 const SVG_LOGO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" rx="28" fill="#080d12"/><path d="M40 55L120 85V180L103 100Z" fill="#21d58b"/><path d="M200 55L120 85V180L137 100Z" fill="#a56bff"/><ellipse cx="120" cy="180" rx="55" ry="17" fill="none" stroke="#65f0b2" stroke-width="3"/><text x="120" y="224" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="20" font-weight="800">VISUAL DART</text></svg>');
 /* Reihenfolge: eingebettetes Base64 → visual_dart_logo.jpeg → SVG */
 for (const img of [$('brandLogo'), $('heroLogo')]) {
@@ -285,16 +294,41 @@ const CAL_NAMES = {top:'20', right:'6', bottom:'3', left:'11'};
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 
-const settings = Object.assign({names:'Tyler, Spieler 2', lang:'de-DE', voiceUri:'', count:2, roundAnimation:true, doubleOut:true, camSide:'left'}, load('vd-settings', {}));
-let calibration = load(CAL_KEY, {});
+const settings = Object.assign({names:'Tyler, Spieler 2', lang:'de-DE', voiceUri:'', count:2, roundAnimation:true, doubleOut:true, camSide:'left', mode:'manual'}, load('vd-settings', {}));
+/* Gespeicherte Daten nie ungeprüft übernehmen */
+settings.names = String(settings.names).slice(0, 100);
+settings.count = [1,2,3,4].includes(settings.count) ? settings.count : 2;
+if (!['de-DE','en-US'].includes(settings.lang)) settings.lang = 'de-DE';
+if (!['manual','suggest','auto'].includes(settings.mode)) settings.mode = 'manual';
+if (!['left','right','front'].includes(settings.camSide)) settings.camSide = 'left';
+const savedCal = load(CAL_KEY, {});
+let calibration = {};
+for (const k of ['top','right','bottom','left']) {
+  const p = savedCal[k];
+  if (p && [p.x, p.y].every(v => Number.isFinite(v) && v >= 0 && v <= 1)) calibration[k] = {x:p.x, y:p.y};
+}
+function validGame(g) {
+  const num = Number.isFinite;
+  return !!g && ['301','501','701','Cricket','Around the Clock','Training / Checkout'].includes(g.mode)
+    && Array.isArray(g.players) && g.players.length >= 1 && g.players.length <= 4
+    && g.players.every(p => p && typeof p.name === 'string' && p.marks && ['score','throws','points','cricket','clock','hits'].every(k => num(p[k])))
+    && Number.isInteger(g.turn) && g.turn >= 0 && g.turn < g.players.length
+    && [g.dart, g.round, g.visitStart].every(num) && Array.isArray(g.history) && Array.isArray(g.visit);
+}
+function wipeData() {
+  if (!confirm('Einstellungen, Kalibrierung und Spielstand löschen?')) return;
+  state = null;
+  try { ['vd-settings', CAL_KEY, 'vd-calibration', 'vd-calibration-v2', 'vd-game'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  location.reload();
+}
 let state = null, mult = 1, pending = 0, lastNumber = null, undoStack = [];
-let stream = null, calStep = null, baseline = null, lastFrame = null, detectedHit = null, scanTimer = null, scanKey = '';
+let stream = null, calStep = null, baseline = null, lastFrame = null, detectedHit = null, scanKey = '', prevFrame = null, emptyRef = null, waitEmpty = false;
 
 const en = () => settings.lang.startsWith('en');
 const tr = (de, eng) => en() ? eng : de;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-for (const k of ['names','lang','count','camSide']) $(k).value = settings[k];
+for (const k of ['names','lang','count','camSide','mode']) $(k).value = settings[k];
 for (const k of ['roundAnimation','doubleOut']) $(k).checked = settings[k];
 
 function toast(t) {
@@ -396,6 +430,7 @@ function newGame(mode) {
   clearThrow();
   $('gameTitle').textContent = mode;
   show('game');
+  keepAwake();
   say(tr('Neues Spiel. ', 'New game. ') + mode);
 }
 
@@ -407,7 +442,8 @@ function setMult(m) {
   if (lastNumber !== null) pending = scoreOf(lastNumber, m);
   render();
 }
-function choose(n) { lastNumber = n; setMult(mult); }
+function choose(n) { const m = lastNumber === 25 ? 1 : mult; lastNumber = n; setMult(m); }
+function chooseBull(m) { lastNumber = 25; setMult(m); }
 function addMiss() { lastNumber = 0; pending = 0; setMult(1); confirmThrow(); }
 function mLabel(n, m) {
   if (n === 0) return tr('Daneben', 'Miss');
@@ -432,8 +468,13 @@ function render() {
   const code = lastNumber === null ? '—' : mLabel(lastNumber, mult);
   $('throwDetail').textContent = code + (x01 ? ' · Checkout: ' + (checkoutHint(cur.score, 3 - state.dart, state.doubleOut) || '—') : '');
   $('visitTotal').textContent = state.visit.reduce((a, x) => a + x.value, 0);
-  $('history').innerHTML = state.history.slice(-9).reverse().map(h => `${esc(h.name)}: <b>${h.value}</b> (${esc(h.label)})`).join('<br>') || 'Noch keine Würfe.';
+  $('history').innerHTML = state.history.slice(-9).reverse().map(h => `${esc(h.name)}: <b>${esc(h.value)}</b> (${esc(h.label)})`).join('<br>') || 'Noch keine Würfe.';
   $('legInfo').textContent = state.mode;
+  store('vd-game', state);
+}
+let wakeLock = null;
+async function keepAwake() {
+  try { if (state && !document.hidden) wakeLock = await navigator.wakeLock?.request('screen'); } catch(e) {}
 }
 
 function confirmThrow() {
@@ -484,7 +525,10 @@ function confirmThrow() {
     state.dart = 0; state.visit = [];
     state.visitStart = state.players[state.turn].score;
     if (settings.roundAnimation) showCelebrate(total, visit, bust);
-    if (stream) { baseline = null; $('analysisStatus').textContent = 'Darts ziehen und neue Board-Referenz aufnehmen.'; }
+    if (stream) {
+      baseline = null; waitEmpty = true;
+      $('analysisStatus').textContent = settings.mode === 'manual' ? 'Darts ziehen und neue Board-Referenz aufnehmen.' : 'Darts ziehen und aus dem Bild gehen.';
+    }
   }
   clearThrow();
   say(text);
@@ -496,6 +540,8 @@ function showCelebrate(total, visit, bust) {
   $('celebrateText').textContent = bust ? 'Überworfen, der Punktestand wird zurückgesetzt' : 'Aufnahme abgeschlossen';
   $('celebrateDarts').textContent = visit.map((x, i) => `Dart ${i + 1}: ${x.label}`).join('  ·  ');
   $('celebrate').classList.add('show');
+  clearTimeout(showCelebrate.t);
+  if (settings.mode === 'auto' && stream) showCelebrate.t = setTimeout(closeCelebrate, 3000);
 }
 function closeCelebrate() { $('celebrate').classList.remove('show'); }
 function undo() {
@@ -506,7 +552,7 @@ function undo() {
   setMult(s.mult);
 }
 function endGame() {
-  if (confirm('Spiel wirklich beenden?')) { state = null; show('home'); }
+  if (confirm('Spiel wirklich beenden?')) { state = null; try { localStorage.removeItem('vd-game'); } catch(e) {} wakeLock?.release(); show('home'); }
 }
 
 /* ---------- Kamera ---------- */
@@ -524,11 +570,15 @@ async function startCamera() {
     s.textContent = msg[e.name] || e.message;
   }
 }
-function stopScan() { clearInterval(scanTimer); scanTimer = null; $('autoScan').checked = false; }
+function stopScan() { scanKey = ''; prevFrame = null; }
+function setMode(m) {
+  settings.mode = m; store('vd-settings', settings); stopScan();
+  if (m === 'auto') say(tr('Automatik an.', 'Automatic mode on.'));
+}
 function stopCamera() {
   stopScan();
   stream?.getTracks().forEach(t => t.stop());
-  stream = null; baseline = null; detectedHit = null;
+  stream = null; baseline = null; emptyRef = null; waitEmpty = false; detectedHit = null;
   $('video').srcObject = null;
   setApply(false);
   drawOverlay();
@@ -536,7 +586,7 @@ function stopCamera() {
 }
 function fitVideo() {
   const v = $('video');
-  if (v.videoWidth) { v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; baseline = null; setTimeout(drawOverlay, 60); }
+  if (v.videoWidth) { v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; baseline = null; emptyRef = null; setTimeout(drawOverlay, 60); }
 }
 $('video').addEventListener('loadedmetadata', fitVideo);
 $('video').addEventListener('resize', fitVideo);
@@ -631,7 +681,8 @@ function grab() {
 }
 function captureBaseline() {
   if (!stream || !$('video').videoWidth) { toast('Bitte zuerst Kamera starten.'); return; }
-  baseline = grab(); detectedHit = null; scanKey = '';
+  baseline = grab(); detectedHit = null; stopScan(); waitEmpty = false;
+  if (!state || state.dart === 0 || !emptyRef) emptyRef = baseline;
   setApply(false); drawOverlay();
   $('analysisStatus').textContent = 'Referenz gespeichert. Jetzt einen Dart werfen.';
 }
@@ -656,7 +707,7 @@ function findTip(a, b) {
     }
     if (blob.length > best.length) best = blob;
   }
-  if (best.length < 60) return {error:'Keine deutliche Änderung erkannt.'};
+  if (best.length < 60) return {none:true, error:'Keine deutliche Änderung erkannt.'};
   const pts = best.map(i => [i % w, Math.floor(i / w)]);
   const mx = pts.reduce((s, p) => s + p[0], 0) / pts.length, my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
   let xx = 0, yy = 0, xy = 0;
@@ -673,7 +724,7 @@ function findTip(a, b) {
     const leftEnd = first.x < last.x ? first : last, rightEnd = leftEnd === first ? last : first;
     tip = settings.camSide === 'left' ? leftEnd : rightEnd;
   }
-  return {px:tip.x / w, py:tip.y / h};
+  return {px:tip.x / w, py:tip.y / h, size:best.length / n};
 }
 
 function analyseFrame(silent) {
@@ -710,10 +761,11 @@ function applyDetectedThrow(book) {
   detectedHit = null;
   baseline = lastFrame;
   setApply(false); drawOverlay();
-  show('game');
+  if (!book) show('game');
   lastNumber = h.number;
   setMult(h.mult);
-  if (book) confirmThrow(); else say(mLabel(h.number, h.mult));
+  if (!book) { say(mLabel(h.number, h.mult)); return; }
+  if (confirmThrow() && baseline) $('analysisStatus').innerHTML = `<strong>Gebucht: ${h.code} (${h.score}).</strong> Nächsten Dart werfen.`;
 }
 
 function drawOverlay() {
@@ -736,21 +788,56 @@ function drawOverlay() {
     ctx.strokeStyle = '#65f0b2aa'; ctx.lineWidth = 1;
     const line = list => { ctx.beginPath(); list.forEach(([a, b], i) => { const [x, y] = P(a, b); ctx[i ? 'lineTo' : 'moveTo'](x * W, y * H); }); ctx.stroke(); };
     const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];
-    for (const r of [1, .953, .629, .582, .0935]) line([...Array(73)].map((_, i) => at(i * 5, r)));
+    for (const r of [1, .953, .629, .582, .0935, .0374]) line([...Array(73)].map((_, i) => at(i * 5, r)));
     for (let d = 9; d < 360; d += 18) line([at(d, .0935), at(d, 1)]);
   }
   for (const [key, p] of Object.entries(calibration)) dot(p, CAL_NAMES[key], '#a56bff', 5);
   if (detectedHit) dot({x:detectedHit.px, y:detectedHit.py}, `${detectedHit.code} (${detectedHit.score})`, '#e5c46b', 11);
 }
 
-$('autoScan').addEventListener('change', e => {
-  clearInterval(scanTimer); scanTimer = null; scanKey = '';
-  if (!e.target.checked) return;
-  if (!baseline) { e.target.checked = false; toast('Erst Board-Referenz aufnehmen.'); return; }
-  scanTimer = setInterval(() => { if (!detectedHit) analyseFrame(true); }, 1500);
-});
+/* Anteil geänderter Pixel zwischen zwei Bildern, Helligkeit ausgeglichen */
+function changed(a, b) {
+  const n = a.gray.length;
+  let shift = 0, c = 0;
+  for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i];
+  shift /= n;
+  for (let i = 0; i < n; i++) if (Math.abs(b.gray[i] - a.gray[i] - shift) > 32) c++;
+  return c / n;
+}
+function tick() {
+  const mode = settings.mode;
+  if (mode === 'manual' || !stream || !emptyRef || calStep || document.hidden || !$('camera').classList.contains('active') || !mapPoint(.5, .5)) return;
+  if (mode === 'auto' && (!state || state.winner !== null)) return;
+  const frame = grab(), still = prevFrame && changed(prevFrame, frame) < .001;
+  prevFrame = frame;
+  if (!still) { scanKey = ''; return; }
+  if (waitEmpty) {
+    if (findTip(emptyRef, frame).none) {
+      baseline = frame; waitEmpty = false; detectedHit = null; setApply(false); drawOverlay();
+      $('analysisStatus').textContent = 'Board ist frei. Nächster Wurf.';
+    }
+    return;
+  }
+  if (!baseline || (mode === 'suggest' && detectedHit)) return;
+  const tip = findTip(baseline, frame);
+  /* sehr große Änderungen sind Hand oder Körper, kein Dart */
+  if (tip.error || tip.size > .06) { scanKey = ''; return; }
+  const q = toBoard(tip.px, tip.py);
+  if (Math.hypot(q.a, q.b) > 1.35) return;
+  const hit = mapPoint(tip.px, tip.py);
+  if (scanKey !== hit.code) { scanKey = hit.code; return; }
+  scanKey = ''; lastFrame = frame;
+  propose(hit, 'Treffer-Vorschlag');
+  if (mode === 'auto') applyDetectedThrow(true);
+}
+setInterval(tick, 700);
+function camUndo() {
+  undo();
+  waitEmpty = false; baseline = lastFrame; detectedHit = null; stopScan(); setApply(false); drawOverlay();
+}
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { stopScan(); return; }
+  if (document.hidden) { if (stream) { stopCamera(); $('cameraStatus').textContent = 'Kamera aus Datenschutzgründen beendet. Bitte neu starten und Referenz aufnehmen.'; } return; }
+  keepAwake();
   if (stream) {
     if (stream.getTracks().some(t => t.readyState === 'ended')) { stopCamera(); $('cameraStatus').textContent = 'Kamera wurde unterbrochen. Bitte neu starten.'; }
     else $('video').play().catch(() => {});
@@ -758,8 +845,11 @@ document.addEventListener('visibilitychange', () => {
   drawOverlay();
 });
 window.addEventListener('resize', drawOverlay);
-$('numbers').innerHTML = [...Array(20)].map((_, i) => `<button onclick="choose(${i+1})">${i+1}</button>`).join('') + '<button onclick="choose(25)">BULL</button>';
+$('numbers').innerHTML = [...Array(20)].map((_, i) => `<button onclick="choose(${i+1})">${i+1}</button>`).join('') + '<button style="grid-column:span 2" onclick="chooseBull(1)">BULL 25</button><button style="grid-column:span 3;background:#2b1d49;border-color:#a56bff" onclick="chooseBull(2)">🎯 BULLSEYE 50</button>';
 calStatus();
+state = load('vd-game', null);
+if (!validGame(state)) state = null;
+if (state) { $('gameTitle').textContent = state.mode; render(); toast('Laufendes Spiel wiederhergestellt (Tab „Spiel“).'); }
 </script>
 </body>
 </html>

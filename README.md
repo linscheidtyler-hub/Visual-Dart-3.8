@@ -12,11 +12,13 @@
 :root{--bg:#080d12;--panel:#101a20;--panel2:#14252a;--line:#24423e;--txt:#f3f8f6;--muted:#9bb1aa;--green:#21d58b;--green2:#65f0b2;--purple:#a56bff;--danger:#ff647c;--gold:#e5c46b}
 *{box-sizing:border-box}
 body{margin:0;color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 70% -15%,#16352d 0,transparent 36%),radial-gradient(ellipse at 5% 30%,#25163d 0,transparent 28%),var(--bg);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.055;background-repeat:repeat;background-size:260px 180px;transform:rotate(-16deg) scale(1.25);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='18' y='98' fill='%2365f0b2' font-family='sans-serif' font-size='22' font-weight='800' letter-spacing='3'%3EVISUAL DART%3C/text%3E%3Ctext x='20' y='124' fill='%23a56bff' font-family='sans-serif' font-size='12' font-weight='700' letter-spacing='2'%3EBY TYLER%3C/text%3E%3C/svg%3E")}
+.top,main,.bottomnav{position:relative;z-index:1}
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#080d12ed;backdrop-filter:blur(16px);border-bottom:1px solid #24423e;padding-top:calc(9px + env(safe-area-inset-top))}
 .brand{display:flex;align-items:center;gap:10px}
-.brand-badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#13a86d33,#7651d433);border:1px solid #2d6654;font-size:22px}
+.brand img{width:50px;height:50px;object-fit:contain;border-radius:11px;background:#0b1318;border:1px solid #294c45}
 .brand strong{display:block;font-size:15px;letter-spacing:1.6px}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
 .tag{border:1px solid #28775b;color:var(--green2);border-radius:20px;padding:5px 9px;font-size:10px;letter-spacing:1px}
@@ -64,6 +66,7 @@ video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#05090c;display:
 .pip-box video{width:100%;height:100%;object-fit:cover}
 .status{border-radius:10px;background:#0c1719;padding:10px;color:var(--muted);font-size:12px}
 .status strong{color:var(--green2)}
+.logo-big{width:min(280px,78%);aspect-ratio:1;object-fit:contain;display:block;margin:4px auto 12px;border-radius:18px;box-shadow:0 0 40px #22d58b26;background:#080d12}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#21352e;border:1px solid #3d8065;border-radius:12px;padding:10px 14px;z-index:30;display:none;max-width:90%;text-align:center}
 .toast.show{display:block}
 .celebrate{position:fixed;inset:0;background:#060b10ed;z-index:40;display:none;align-items:center;justify-content:center;padding:22px}
@@ -79,8 +82,10 @@ video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#05090c;display:
 body.facetime .top,body.facetime .bottomnav,body.facetime .numgrid,body.facetime .multis,body.facetime #inputCardHead,body.facetime #inputCardActions{display:none!important}
 body.facetime main{max-width:1040px}
 body.pink{--bg:#f7f2f5;--txt:#3d2b36;--muted:#7d6a75;--line:#efb8d4;--green:#e64f9b;--green2:#c22f7c;--purple:#e64f9b;background:linear-gradient(160deg,#fff,#ffe3f0 55%,#eeeaee)}
+body.pink::before{opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180'%3E%3Ctext x='18' y='98' fill='%23c22f7c' font-family='sans-serif' font-size='22' font-weight='800' letter-spacing='3'%3EVISUAL DART%3C/text%3E%3Ctext x='20' y='124' fill='%23e64f9b' font-family='sans-serif' font-size='12' font-weight='700' letter-spacing='2'%3EBY TYLER%3C/text%3E%3C/svg%3E")}
 body.pink .top,body.pink .bottomnav{background:#fff0f7ee;border-color:#efb8d4}
 body.pink .card,body.pink .playerbox,body.pink .celebratebox,body.pink .pip,body.pink .zoombar{background:#ffffffd9}
+body.pink .brand img,body.pink .logo-big{background:#fff5fa;border-color:#efb8d4;box-shadow:0 0 32px #e64f9b2b}
 body.pink .btn,body.pink .numgrid button,body.pink .multis button,body.pink .field,body.pink .status,body.pink .pill,body.pink .toast{background:#fdeaf3!important;border-color:#efb8d4;color:#3d2b36}
 body.pink .btn.primary,body.pink .multis button.selected{background:#c22f7c!important;color:#fff}
 body.pink .score{color:#3d2b36}
@@ -92,10 +97,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <body>
 <header class="top">
   <div class="brand">
-    <div class="brand-badge">🎯</div>
-    <div><strong>VISUAL DART</strong><small>BY TYLER · AUTO CAM</small></div>
+    <img id="brandLogo" width="50" height="50" alt="Visual Dart by Tyler Logo">
+    <div><strong>VISUAL DART</strong><small>BY TYLER · AUTO BOARD</small></div>
   </div>
-  <span class="tag">VERSION 4.0 · ZOOM</span>
+  <span class="tag">VERSION 4.2 · BOARD AI</span>
 </header>
 
 <main>
@@ -103,9 +108,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="hero">
       <div class="eyebrow">WELCOME BACK, TYLER</div>
       <h1>Dein Spiel.<br><span style="color:var(--green2)">Dein Treffer.</span></h1>
-      <p>Auto-Treffererkennung mit Zoom, Live-Mini-Kamera im Spiel, Urkunden-Studio und FaceTime-Ansicht.</p>
+      <p>Eigen-Erkennung des Dartboards, Zoom, Mini-Cam, Wasserzeichen-Urkunden und FaceTime-Ansicht.</p>
     </div>
-    <div class="card">
+    <div class="card" style="text-align:center">
+      <img id="heroLogo" class="logo-big" width="512" height="512" alt="Visual Dart by Tyler">
       <div class="eyebrow">READY TO THROW?</div>
       <h2 style="margin:5px 0 12px">Spielmodus auswählen</h2>
       <div class="grid">
@@ -118,8 +124,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
     </div>
     <div class="grid">
-      <div class="card"><div class="eyebrow">MULTIPLAYER</div><h3>📺 FaceTime &amp; Co-Op</h3><p class="tiny">Offline-Modus: Nutze die FaceTime-Ansicht für Bildschirmfreigabe und Match-Codes zum Vergleichen.</p></div>
-      <div class="card"><div class="eyebrow">CAMERA</div><h3>🔍 Zoom &amp; Auto-Scan</h3><p class="tiny">Bis zu 3× Digitalzoom, Multi-Dart-Maske und Mini-Vorschau direkt oben im Spiel.</p></div>
+      <div class="card"><div class="eyebrow">BOARD AI</div><h3>🎯 Eigen-Erkennung</h3><p class="tiny">Erkennt das Board automatisch aus dem Kamerabild und setzt die 4 Kalibrierpunkte vor.</p></div>
+      <div class="card"><div class="eyebrow">WATERMARK</div><h3>💧 Wasserzeichen</h3><p class="tiny">Dezentes Hintergrund-Wasserzeichen in App und Urkunden (hell/rosé im Pummelelfe-Modus).</p></div>
     </div>
   </section>
 
@@ -134,9 +140,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     </div>
 
     <div class="pip" id="pipBar">
-      <div class="pip-box">
-        <video id="pipVideo" playsinline autoplay muted></video>
-      </div>
+      <div class="pip-box"><video id="pipVideo" playsinline autoplay muted></video></div>
       <div style="flex:1;min-width:0">
         <div class="row between">
           <strong style="font-size:13px">Mini-Cam</strong>
@@ -184,15 +188,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <section id="camera" class="view">
     <div class="hero">
-      <div class="eyebrow">CAMERA, ZOOM &amp; CALIBRATION</div>
-      <h1>Kamera-Treffererkennung</h1>
-      <p>Für schräge Kamerapositionen: Tippe den äußeren Rand des Double-Rings bei <strong>20, 6, 3 und 11</strong> an. Mit dem Zoom holst du das Board auch aus größerer Entfernung nah heran.</p>
+      <div class="eyebrow">BOARD AI · ZOOM &amp; CALIBRATION</div>
+      <h1>Kamera- &amp; Board-Erkennung</h1>
+      <p>Lass das Dartboard automatisch erkennen oder tippe die 4 Punkte bei <strong>20, 6, 3 und 11</strong> manuell nach.</p>
     </div>
     <div class="card">
-      <div class="row between">
-        <h3>Live-Kamera</h3>
-        <span class="pill" id="camDetectionBadge">Bereit</span>
-      </div>
+      <div class="row between"><h3>Live-Kamera</h3><span class="pill" id="camDetectionBadge">Bereit</span></div>
       <div class="camwrap" id="camWrap" style="margin-top:8px">
         <div class="camstage" id="camStage">
           <video id="video" playsinline autoplay muted></video>
@@ -212,7 +213,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
       <p id="cameraStatus" class="status" style="margin-top:10px">Noch nicht gestartet. Für den Kamerazugriff ist HTTPS oder localhost erforderlich.</p>
 
-      <h3 style="margin-top:16px">1. Kalibrierung (4 Punkte)</h3>
+      <h3 style="margin-top:16px">1. Eigen-Erkennung &amp; Kalibrierung</h3>
+      <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="autoDetectBoard()">🎯 Dartboard automatisch erkennen</button>
       <label><span class="label">Wo steht die Kamera (vom Werfer aus gesehen)?</span>
         <select id="camSide" class="field" onchange="settings.camSide=this.value;store('vd-settings',settings)">
           <option value="left">Schräg links</option>
@@ -254,7 +256,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         </label>
       </div>
       <button class="btn ghost" style="width:100%;margin-top:8px" onclick="camUndo()">↶ Letzten Wurf rückgängig</button>
-      <div id="analysisStatus" class="status" style="margin-top:10px">Noch keine Analyse. Tipp: Bei Schatten oder schrägem Winkel erst kurz prüfen.</div>
+      <div id="analysisStatus" class="status" style="margin-top:10px">Noch keine Analyse.</div>
       <div class="row" style="margin-top:10px">
         <button class="btn primary" id="applyDetectedBtn" style="flex:1" disabled onclick="applyDetectedThrow()">Erkannten Wurf übernehmen</button>
         <button class="btn ghost" id="applyAndConfirmBtn" disabled onclick="applyDetectedThrow(true)">Übernehmen &amp; buchen</button>
@@ -289,12 +291,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </label>
       <label class="checkboxrow"><input type="checkbox" id="doubleOut" checked> Double Out (501, 301, 701, Training)</label>
       <label class="checkboxrow"><input type="checkbox" id="roundAnimation" checked> Runden-Zusammenfassung nach drei Darts anzeigen</label>
-      <label class="checkboxrow"><input type="checkbox" id="pink" onchange="setPink(this.checked)"> Pummelelfe 🦄</label>
+      <label class="checkboxrow"><input type="checkbox" id="pink" onchange="setPink(this.checked)"> Pummelelfe (helles Logo &amp; Wasserzeichen) 🦄</label>
       <button class="btn primary" onclick="saveSettings()">Einstellungen speichern</button>
       <button class="btn" onclick="sayScoreTest()">🔊 Weibliche Stimme testen</button>
       <div class="card" style="margin:4px 0">
         <h3>Multiplayer via FaceTime (Offline-Workaround)</h3>
-        <p class="tiny">Da kein Netzwerkzugriff erlaubt ist, läuft Live-Multiplayer am besten über <b>FaceTime-Bildschirmfreigabe</b> im FaceTime-Modus. Für den Ergebnisvergleich kannst du unten einen Match-Code kopieren oder einfügen.</p>
+        <p class="tiny">Für Live-Mitgucken nutze die <b>FaceTime-Ansicht</b> im Spiel. Für den Ergebnisvergleich kannst du einen Match-Code kopieren oder importieren.</p>
         <div class="row">
           <button class="btn sm" onclick="copyMatchCode()">📋 Match-Code kopieren</button>
           <button class="btn sm ghost" onclick="importMatchCode()">📥 Code importieren</button>
@@ -319,7 +321,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div id="protoStats" style="text-align:left"></div>
     <input id="protoNote" class="field" maxlength="60" placeholder="Notiz, z. B. Revanche am Sonntag" style="margin-top:12px">
     <select id="certFor" class="field" style="margin-top:10px" aria-label="Urkunde für"></select>
-    <button class="btn primary" style="width:100%;margin-top:10px" onclick="shareCert()">🏆 Schöne Urkunde erstellen / teilen</button>
+    <button class="btn primary" style="width:100%;margin-top:10px" onclick="shareCert()">🏆 Urkunde mit Logo &amp; Wasserzeichen</button>
     <button class="btn ghost" style="width:100%;margin-top:8px" onclick="copyMatchCode()">📋 Match-Code für Freunde kopieren</button>
     <img id="certImg" alt="Urkunde" style="display:none;width:100%;margin-top:12px;border-radius:14px">
     <button class="btn ghost" style="width:100%;margin-top:10px" onclick="closeProto()">Schließen</button>
@@ -339,6 +341,47 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <script>
 const $ = id => document.getElementById(id);
 if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw Error('Einbetten nicht erlaubt'); }
+
+function makeLogoDataUrl(pink) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const x = c.getContext('2d');
+  const bg = x.createRadialGradient(256, 210, 40, 256, 256, 300);
+  if (pink) { bg.addColorStop(0, '#fff7fb'); bg.addColorStop(1, '#f7d8e9'); }
+  else { bg.addColorStop(0, '#132622'); bg.addColorStop(1, '#080d12'); }
+  x.fillStyle = bg; x.fillRect(0, 0, 512, 512);
+  x.save(); x.translate(256, 215);
+  const gCol = pink ? '#e64f9b' : '#21d58b', pCol = pink ? '#c22f7c' : '#a56bff', lineCol = pink ? '#b9598a' : '#356d5c';
+  x.strokeStyle = lineCol; x.lineWidth = 2;
+  for (const r of [145, 118, 86, 56]) { x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke(); }
+  for (let i = 0; i < 20; i++) { const a = (i * 18 - 9) * Math.PI / 180; x.beginPath(); x.moveTo(Math.cos(a)*35, Math.sin(a)*35); x.lineTo(Math.cos(a)*145, Math.sin(a)*145); x.stroke(); }
+  x.fillStyle = pink ? '#fff' : '#0c161a'; x.strokeStyle = pCol; x.lineWidth = 5;
+  x.beginPath(); x.ellipse(0, 96, 96, 34, 0, 0, Math.PI * 2); x.fill(); x.stroke();
+  x.strokeStyle = gCol; x.lineWidth = 2;
+  for (const rx of [68, 40, 16]) { x.beginPath(); x.ellipse(0, 96, rx, rx * 0.35, 0, 0, Math.PI * 2); x.stroke(); }
+  x.fillStyle = gCol; x.beginPath(); x.moveTo(0, -45); x.lineTo(-125, -108); x.lineTo(-96, -54); x.lineTo(-18, -32); x.closePath(); x.fill();
+  x.fillStyle = pCol; x.beginPath(); x.moveTo(0, -45); x.lineTo(125, -108); x.lineTo(96, -54); x.lineTo(18, -32); x.closePath(); x.fill();
+  const bar = x.createLinearGradient(-22, 0, 22, 0);
+  bar.addColorStop(0, gCol); bar.addColorStop(0.5, pink ? '#fff' : '#d8fff0'); bar.addColorStop(1, pCol);
+  x.fillStyle = bar; x.beginPath(); x.moveTo(-22, -45); x.lineTo(22, -45); x.lineTo(14, 48); x.lineTo(0, 98); x.lineTo(-14, 48); x.closePath(); x.fill();
+  x.restore();
+  x.textAlign = 'center'; x.fillStyle = pink ? '#3d2b36' : '#ffffff'; x.font = '900 44px sans-serif'; x.fillText('VISUAL DART', 256, 424);
+  x.fillStyle = pink ? '#9e2666' : '#9bb1aa'; x.font = '700 18px sans-serif'; x.fillText('BY TYLER · WEB APP', 256, 458);
+  return c.toDataURL('image/png');
+}
+
+function applyLogoTheme(pink) {
+  const url = makeLogoDataUrl(pink);
+  for (const img of [$('brandLogo'), $('heroLogo')]) {
+    img.onerror = () => { img.onerror = null; img.src = url; };
+    if (pink) { img.src = url; }
+    else {
+      const test = new Image();
+      test.onload = () => { img.src = 'visual_dart_logo.jpeg'; };
+      test.onerror = () => { img.src = url; };
+      test.src = 'visual_dart_logo.jpeg';
+    }
+  }
+}
 
 const SECTORS = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 const CRICKET = [15,16,17,18,19,20,25];
@@ -377,11 +420,9 @@ function setPink(on) {
   settings.pink = !!on; store('vd-settings', settings);
   $('pink').checked = !!on;
   document.body.classList.toggle('pink', !!on);
+  applyLogoTheme(!!on);
 }
-function toggleFaceTime() {
-  document.body.classList.toggle('facetime');
-  toast(document.body.classList.contains('facetime') ? 'FaceTime-Ansicht aktiv (Tap oben oder Menü zum Verlassen).' : 'Normale Ansicht aktiv.');
-}
+function toggleFaceTime() { document.body.classList.toggle('facetime'); toast(document.body.classList.contains('facetime') ? 'FaceTime-Ansicht aktiv.' : 'Normale Ansicht aktiv.'); }
 function wipeData() {
   if (!confirm('Einstellungen, Kalibrierung und Spielstand löschen?')) return;
   state = null;
@@ -400,13 +441,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 for (const k of ['names','lang','count','camSide','mode','sensitivity']) $(k).value = settings[k];
 for (const k of ['roundAnimation','doubleOut']) $(k).checked = settings[k];
 
-function toast(t) {
-  $('toast').textContent = t;
-  $('toast').classList.add('show');
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => $('toast').classList.remove('show'), 2600);
-}
-
+function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 2600); }
 function show(id) {
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('active', x.id === id));
   document.querySelectorAll('.navbtn').forEach(x => x.classList.toggle('active', x.dataset.view === id));
@@ -416,118 +451,70 @@ function show(id) {
 }
 
 /* ---------- Sprache ---------- */
-function voicesFor(lang) {
-  if (!('speechSynthesis' in window)) return [];
-  return speechSynthesis.getVoices().filter(v => v.lang.slice(0, 2).toLowerCase() === lang.slice(0, 2));
-}
+function voicesFor(lang) { return ('speechSynthesis' in window) ? speechSynthesis.getVoices().filter(v => v.lang.slice(0, 2).toLowerCase() === lang.slice(0, 2)) : []; }
 function populateVoices() {
-  const voices = voicesFor($('lang').value);
-  if (!voices.length) return;
-  $('voiceUri').innerHTML = '<option value="">Automatisch (weiblich bevorzugt)</option>' +
-    voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})${FEMALE.test(v.name) ? ' ♀' : ''}</option>`).join('');
+  const voices = voicesFor($('lang').value); if (!voices.length) return;
+  $('voiceUri').innerHTML = '<option value="">Automatisch (weiblich bevorzugt)</option>' + voices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})${FEMALE.test(v.name) ? ' ♀' : ''}</option>`).join('');
   if (voices.some(v => v.voiceURI === settings.voiceUri)) $('voiceUri').value = settings.voiceUri;
 }
-if ('speechSynthesis' in window) {
-  speechSynthesis.addEventListener('voiceschanged', populateVoices);
-  populateVoices();
-}
+if ('speechSynthesis' in window) { speechSynthesis.addEventListener('voiceschanged', populateVoices); populateVoices(); }
 function say(text) {
   if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  speechSynthesis.resume();
-  const u = new SpeechSynthesisUtterance(text);
-  const voices = voicesFor(settings.lang);
+  speechSynthesis.cancel(); speechSynthesis.resume();
+  const u = new SpeechSynthesisUtterance(text), voices = voicesFor(settings.lang);
   const chosen = voices.find(v => v.voiceURI === settings.voiceUri) || voices.find(v => FEMALE.test(v.name)) || voices[0];
-  u.lang = settings.lang;
-  if (chosen) u.voice = chosen;
-  u.rate = 0.96;
-  u.pitch = chosen && FEMALE.test(chosen.name) ? 1.05 : 1.2;
+  u.lang = settings.lang; if (chosen) u.voice = chosen; u.rate = 0.96; u.pitch = chosen && FEMALE.test(chosen.name) ? 1.05 : 1.2;
   speechSynthesis.speak(u);
 }
-function sayScoreTest() {
-  saveSettings();
-  say(tr('Visual Dart bereit. Triple zwanzig, sechzig.', 'Visual Dart ready. Triple twenty, sixty.'));
-}
+function sayScoreTest() { saveSettings(); say(tr('Visual Dart bereit. Triple zwanzig, sechzig.', 'Visual Dart ready. Triple twenty, sixty.')); }
 function saveSettings() {
-  settings.names = $('names').value;
-  settings.lang = $('lang').value;
+  settings.names = $('names').value; settings.lang = $('lang').value;
   if ($('voiceUri').options.length > 1) settings.voiceUri = $('voiceUri').value;
-  settings.count = +$('count').value;
-  settings.roundAnimation = $('roundAnimation').checked;
-  settings.doubleOut = $('doubleOut').checked;
-  settings.sensitivity = $('sensitivity').value;
-  store('vd-settings', settings);
-  toast('Einstellungen gespeichert');
+  settings.count = +$('count').value; settings.roundAnimation = $('roundAnimation').checked;
+  settings.doubleOut = $('doubleOut').checked; settings.sensitivity = $('sensitivity').value;
+  store('vd-settings', settings); toast('Einstellungen gespeichert');
 }
 
 /* ---------- Spiel ---------- */
 const isX01 = m => ['301','501','701','Training / Checkout'].includes(m);
 const scoreOf = (n, m) => n === 25 ? (m === 2 ? 50 : 25) : n * m;
-
-function randomTarget() {
-  let t;
-  do t = 2 + Math.floor(Math.random() * 119); while (!checkoutHint(t, 3, true));
-  return t;
-}
+function randomTarget() { let t; do t = 2 + Math.floor(Math.random() * 119); while (!checkoutHint(t, 3, true)); return t; }
 function checkoutHint(score, darts, dbl) {
-  const all = [];
-  for (const m of [3, 2, 1]) for (let n = 20; n >= 1; n--) all.push({v:n*m, m, t:(m===3?'T':m===2?'D':'')+n});
+  const all = []; for (const m of [3, 2, 1]) for (let n = 20; n >= 1; n--) all.push({v:n*m, m, t:(m===3?'T':m===2?'D':'')+n});
   all.push({v:50, m:2, t:'Bull'}, {v:25, m:1, t:'25'});
   const finish = x => x.v === score && (!dbl || x.m === 2);
-  const find = (rest, k) => {
-    for (const x of all) if (x.v === rest && (!dbl || x.m === 2)) return [x.t];
-    if (k > 1) for (const x of all) if (x.v < rest) { const f = find(rest - x.v, k - 1); if (f) return [x.t, ...f]; }
-    return null;
-  };
+  const find = (rest, k) => { for (const x of all) if (x.v === rest && (!dbl || x.m === 2)) return [x.t]; if (k > 1) for (const x of all) if (x.v < rest) { const f = find(rest - x.v, k - 1); if (f) return [x.t, ...f]; } return null; };
   if (score > (dbl ? 170 : 180) || score < 1) return '';
-  const one = all.find(finish);
-  if (one) return one.t;
+  const one = all.find(finish); if (one) return one.t;
   for (let k = 2; k <= darts; k++) { const f = find(score, k); if (f) return f.join(' '); }
   return '';
 }
-
 function newGame(mode) {
-  closeProto();
-  saveSettings();
+  closeProto(); saveSettings();
   const names = settings.names.split(',').map(x => x.trim()).filter(Boolean);
   while (names.length < settings.count) names.push('Spieler ' + (names.length + 1));
   state = {mode, doubleOut:settings.doubleOut, turn:0, dart:0, visit:[], round:1, history:[], winner:null,
     players:names.slice(0, settings.count).map(name => ({name, score:mode === 'Training / Checkout' ? randomTarget() : (+mode || 0), marks:{}, throws:0, points:0, cricket:0, clock:1, hits:0}))};
-  state.visitStart = state.players[0].score;
-  undoStack = [];
-  clearThrow();
-  $('gameTitle').textContent = mode;
-  show('game');
-  keepAwake();
-  say(tr('Neues Spiel. ', 'New game. ') + mode);
+  state.visitStart = state.players[0].score; undoStack = []; clearThrow(); $('gameTitle').textContent = mode; show('game'); keepAwake(); say(tr('Neues Spiel. ', 'New game. ') + mode);
 }
-
 function clearThrow() { lastNumber = null; pending = 0; setMult(1); }
 function setMult(m) {
   if (lastNumber === 25 && m === 3) { m = 1; toast('Triple Bull gibt es nicht.'); }
-  mult = m;
-  ['single','double','triple'].forEach((id, i) => $(id).classList.toggle('selected', i === m - 1));
-  if (lastNumber !== null) pending = scoreOf(lastNumber, m);
-  render();
+  mult = m; ['single','double','triple'].forEach((id, i) => $(id).classList.toggle('selected', i === m - 1));
+  if (lastNumber !== null) pending = scoreOf(lastNumber, m); render();
 }
 function choose(n) { const m = lastNumber === 25 ? 1 : mult; lastNumber = n; setMult(m); }
 function chooseBull(m) { lastNumber = 25; setMult(m); }
 function addMiss() { lastNumber = 0; pending = 0; setMult(1); confirmThrow(); }
-function mLabel(n, m) {
-  if (n === 0) return tr('Daneben', 'Miss');
-  if (n === 25) return m === 2 ? 'Bullseye' : 'Single Bull';
-  return (m === 3 ? 'Triple ' : m === 2 ? 'Double ' : '') + n;
-}
+function mLabel(n, m) { if (n === 0) return tr('Daneben', 'Miss'); if (n === 25) return m === 2 ? 'Bullseye' : 'Single Bull'; return (m === 3 ? 'Triple ' : m === 2 ? 'Double ' : '') + n; }
 
 function render() {
   if (!state) return;
   const cur = state.players[state.turn], x01 = isX01(state.mode);
   $('players').innerHTML = state.players.map((p, i) => {
     let main = p.score, unit = 'REST', extra = '';
-    if (state.mode === 'Cricket') {
-      main = p.cricket; unit = 'PUNKTE';
-      extra = '<div class="tiny">' + CRICKET.map(n => `${n === 25 ? 'B' : n}:${['–','/','X','Ⓧ'][p.marks[n] || 0]}`).join(' ') + '</div>';
-    } else if (state.mode === 'Around the Clock') { main = p.clock > 20 ? '✓' : p.clock; unit = 'ZIEL'; }
+    if (state.mode === 'Cricket') { main = p.cricket; unit = 'PUNKTE'; extra = '<div class="tiny">' + CRICKET.map(n => `${n === 25 ? 'B' : n}:${['–','/','X','Ⓧ'][p.marks[n] || 0]}`).join(' ') + '</div>'; }
+    else if (state.mode === 'Around the Clock') { main = p.clock > 20 ? '✓' : p.clock; unit = 'ZIEL'; }
     else if (state.mode === 'Training / Checkout') extra = `<div class="tiny">Geschafft: ${p.hits}</div>`;
     return `<div class="playerbox ${i === state.turn ? 'current' : ''}"><div class="row between"><span class="playername">${esc(p.name)}</span>${i === state.turn ? `<span class="turn">${state.winner !== null ? 'SIEG' : 'AM ZUG'}</span>` : ''}</div><div class="score">${main}<small> ${unit}</small></div>${extra}<div class="tiny">${p.throws} Darts · Ø ${p.throws ? (p.points / p.throws * 3).toFixed(1) : '—'}</div></div>`;
   }).join('');
@@ -537,540 +524,258 @@ function render() {
   $('throwDetail').textContent = code + (x01 ? ' · Checkout: ' + (checkoutHint(cur.score, 3 - state.dart, state.doubleOut) || '—') : '');
   $('visitTotal').textContent = state.visit.reduce((a, x) => a + x.value, 0);
   $('history').innerHTML = state.history.slice(-9).reverse().map(h => `${esc(h.name)}: <b>${esc(h.value)}</b> (${esc(h.label)})`).join('<br>') || 'Noch keine Würfe.';
-  $('legInfo').textContent = state.mode;
-  store('vd-game', state);
+  $('legInfo').textContent = state.mode; store('vd-game', state);
 }
-async function keepAwake() {
-  try { if (state && !document.hidden) wakeLock = await navigator.wakeLock?.request('screen'); } catch(e) {}
-}
+async function keepAwake() { try { if (state && !document.hidden) wakeLock = await navigator.wakeLock?.request('screen'); } catch(e) {} }
 
 function confirmThrow() {
   if (!state) { toast('Bitte zuerst ein Spiel starten.'); return false; }
-  if (state.winner !== null) { toast('Spiel ist beendet. Starte ein neues.'); return false; }
+  if (state.winner !== null) { toast('Spiel ist beendet.'); return false; }
   if (lastNumber === null) { toast('Erst ein Feld wählen oder MISS tippen.'); return false; }
   undoStack.push(JSON.stringify({state, mult, pending, lastNumber}));
-  const p = state.players[state.turn], n = lastNumber, m = mult, value = pending, mode = state.mode;
-  const label = mLabel(n, m);
-  let bust = false, won = false, hit = false;
-  p.throws++;
+  const p = state.players[state.turn], n = lastNumber, m = mult, value = pending, mode = state.mode, label = mLabel(n, m);
+  let bust = false, won = false, hit = false; p.throws++;
   if (isX01(mode)) {
-    const next = p.score - value;
-    bust = next < 0 || (state.doubleOut && (next === 1 || (next === 0 && m !== 2)));
+    const next = p.score - value; bust = next < 0 || (state.doubleOut && (next === 1 || (next === 0 && m !== 2)));
     if (bust) { p.points -= state.visit.reduce((a, x) => a + x.value, 0); p.score = state.visitStart; }
     else { p.score = next; p.points += value; if (next === 0) { if (mode === 'Training / Checkout') { p.hits++; hit = true; } else won = true; } }
   } else {
     p.points += value;
-    if (mode === 'Cricket' && CRICKET.includes(n)) {
-      const have = p.marks[n] || 0, over = Math.max(0, have + m - 3);
-      p.marks[n] = Math.min(3, have + m);
-      if (state.players.some(o => o !== p && (o.marks[n] || 0) < 3)) p.cricket += over * n;
-      won = CRICKET.every(k => p.marks[k] === 3) && state.players.every(o => p.cricket >= o.cricket);
-    } else if (mode === 'Around the Clock' && n === p.clock) { p.clock++; won = p.clock > 20; }
+    if (mode === 'Cricket' && CRICKET.includes(n)) { const have = p.marks[n] || 0, over = Math.max(0, have + m - 3); p.marks[n] = Math.min(3, have + m); if (state.players.some(o => o !== p && (o.marks[n] || 0) < 3)) p.cricket += over * n; won = CRICKET.every(k => p.marks[k] === 3) && state.players.every(o => p.cricket >= o.cricket); }
+    else if (mode === 'Around the Clock' && n === p.clock) { p.clock++; won = p.clock > 20; }
   }
-  state.history.push({name:p.name, value:bust ? 'BUST' : value, label});
-  state.visit.push({value:bust ? 0 : value, label});
-  state.dart++;
+  state.history.push({name:p.name, value:bust ? 'BUST' : value, label}); state.visit.push({value:bust ? 0 : value, label}); state.dart++;
   let text = bust ? tr(label + '. Bust!', label + '. Bust!') : n === 0 ? label : `${label}, ${value}`;
   const visit = state.visit.slice(), total = bust ? 0 : visit.reduce((a, x) => a + x.value, 0);
   if (!bust && n === 25 && m === 2) p.bulls = (Number(p.bulls) || 0) + 1;
   if (total === 180 && state.dart >= 3) p.max = (Number(p.max) || 0) + 1;
   if (won || bust || hit || state.dart >= 3) p.best = Math.max(Number(p.best) || 0, total);
-  if (won) {
-    state.winner = state.turn; showProtocol();
-    text += tr(`. Game Shot! ${p.name} gewinnt!`, `. Game shot! ${p.name} wins!`);
-    toast(p.name + ' gewinnt!');
-  } else if (bust || hit || state.dart >= 3) {
+  if (won) { state.winner = state.turn; showProtocol(); text += tr(`. Game Shot! ${p.name} gewinnt!`, `. Game shot! ${p.name} wins!`); toast(p.name + ' gewinnt!'); }
+  else if (bust || hit || state.dart >= 3) {
     if (hit) text += tr('. Checkout geschafft!', '. Checkout complete!');
     text += tr(`. Aufnahme: ${total}`, `. Visit total: ${total}`);
     if (mode === 'Training / Checkout' && !bust) p.score = randomTarget();
-    state.turn = (state.turn + 1) % state.players.length;
-    if (state.turn === 0) state.round++;
-    state.dart = 0; state.visit = [];
-    state.visitStart = state.players[state.turn].score;
+    state.turn = (state.turn + 1) % state.players.length; if (state.turn === 0) state.round++;
+    state.dart = 0; state.visit = []; state.visitStart = state.players[state.turn].score;
     if (settings.roundAnimation) showCelebrate(total, visit, bust);
-    if (stream) {
-      baseline = null; dartMask = null; waitEmpty = true;
-      $('analysisStatus').textContent = 'Darts ziehen und aus dem Bild gehen.';
-    }
+    if (stream) { baseline = null; dartMask = null; waitEmpty = true; $('analysisStatus').textContent = 'Darts ziehen und aus dem Bild gehen.'; }
   }
-  clearThrow();
-  say(text);
-  return true;
+  clearThrow(); say(text); return true;
 }
 
-function showCelebrate(total, visit, bust) {
-  $('celebrateScore').textContent = bust ? 'BUST' : total;
-  $('celebrateText').textContent = bust ? 'Überworfen, der Punktestand wird zurückgesetzt' : 'Aufnahme abgeschlossen';
-  $('celebrateDarts').textContent = visit.map((x, i) => `Dart ${i + 1}: ${x.label}`).join('  ·  ');
-  $('celebrate').classList.add('show');
-  clearTimeout(showCelebrate.t);
-  if (settings.mode === 'auto' && stream) showCelebrate.t = setTimeout(closeCelebrate, 2800);
-}
+function showCelebrate(total, visit, bust) { $('celebrateScore').textContent = bust ? 'BUST' : total; $('celebrateText').textContent = bust ? 'Überworfen' : 'Aufnahme abgeschlossen'; $('celebrateDarts').textContent = visit.map((x, i) => `Dart ${i + 1}: ${x.label}`).join('  ·  '); $('celebrate').classList.add('show'); clearTimeout(showCelebrate.t); if (settings.mode === 'auto' && stream) showCelebrate.t = setTimeout(closeCelebrate, 2800); }
 function closeCelebrate() { $('celebrate').classList.remove('show'); }
-function undo() {
-  if (!undoStack.length) { toast('Nichts zum Rückgängigmachen'); return; }
-  const s = JSON.parse(undoStack.pop());
-  state = s.state; lastNumber = s.lastNumber; pending = s.pending;
-  closeCelebrate(); setMult(s.mult);
-}
-function protoRows() {
-  return state.players.map((p, i) => ({name:p.name,
-    result:state.winner === i ? 'Sieg' : isX01(state.mode) && state.mode !== 'Training / Checkout' ? `Rest ${p.score}` : state.mode === 'Cricket' ? `${p.cricket} Punkte` : state.mode === 'Around the Clock' ? `Ziel ${Math.min(p.clock, 20)}` : `${p.hits} Checkouts`,
-    info:`${p.throws} Darts · Ø ${p.throws ? (p.points / p.throws * 3).toFixed(1) : '0'} · Beste ${Number(p.best) || 0}`,
-    extra:`Bullseyes ${Number(p.bulls) || 0} · 180er ${Number(p.max) || 0}`}));
-}
+function undo() { if (!undoStack.length) { toast('Nichts zum Rückgängigmachen'); return; } const s = JSON.parse(undoStack.pop()); state = s.state; lastNumber = s.lastNumber; pending = s.pending; closeCelebrate(); setMult(s.mult); }
+function protoRows() { return state.players.map((p, i) => ({name:p.name, result:state.winner === i ? 'Sieg' : isX01(state.mode) && state.mode !== 'Training / Checkout' ? `Rest ${p.score}` : state.mode === 'Cricket' ? `${p.cricket} Punkte` : state.mode === 'Around the Clock' ? `Ziel ${Math.min(p.clock, 20)}` : `${p.hits} Checkouts`, info:`${p.throws} Darts · Ø ${p.throws ? (p.points / p.throws * 3).toFixed(1) : '0'} · Beste ${Number(p.best) || 0}`, extra:`Bullseyes ${Number(p.bulls) || 0} · 180er ${Number(p.max) || 0}`})); }
 function protoHead() { return state.winner === null ? 'Spiel beendet' : state.players[state.winner].name + ' gewinnt!'; }
 function showProtocol() {
-  closeCelebrate();
-  $('protoTitle').textContent = (settings.pink ? '🦄 ' : '') + protoHead();
+  closeCelebrate(); $('protoTitle').textContent = (settings.pink ? '🦄 ' : '') + protoHead();
   $('protoStats').innerHTML = protoRows().map(r => `<p><b>${esc(r.name)}</b> · ${esc(r.result)}<br><span class="muted">${esc(r.info)}<br>${esc(r.extra)}</span>${settings.pink ? '<br>🦄 Lizenz zum Pummelelfe-Sein erteilt' : ''}</p>`).join('');
   $('certFor').innerHTML = state.players.map((p, i) => `<option value="${i}">Urkunde für ${esc(p.name)}</option>`).join('');
-  $('certFor').value = String(state.winner ?? 0);
-  $('certImg').style.display = 'none';
-  $('protoNote').value = '';
-  $('proto').classList.add('show');
+  $('certFor').value = String(state.winner ?? 0); $('certImg').style.display = 'none'; $('protoNote').value = ''; $('proto').classList.add('show');
 }
 function closeProto() { $('proto').classList.remove('show'); }
 
-/* ---------- Schöne Spielerurkunde ---------- */
+/* ---------- Urkunde mit Logo & Wasserzeichen ---------- */
 function shareCert() {
   const c = document.createElement('canvas'), who = +$('certFor').value || 0, r = protoRows()[who], pink = settings.pink, isWin = state.winner === who;
-  const col = pink
-    ? {bg1:'#fff5fa', bg2:'#f7d9ea', a:'#c22f7c', b:'#e64f9b', t:'#3d2b36', m:'#7d6a75', card:'#ffffffcc'}
-    : {bg1:'#080d12', bg2:'#13242b', a:'#65f0b2', b:'#a56bff', t:'#ffffff', m:'#9bb1aa', card:'#0d1720cc'};
+  const col = pink ? {bg1:'#fff6fb', bg2:'#f7d6e8', a:'#c22f7c', b:'#e64f9b', t:'#3d2b36', m:'#7d6a75', card:'#ffffffd9', wm:'#c22f7c1f'} : {bg1:'#080d12', bg2:'#13242b', a:'#65f0b2', b:'#a56bff', t:'#ffffff', m:'#9bb1aa', card:'#0d1720d9', wm:'#65f0b214'};
   c.width = 1080; c.height = 1440;
   const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 1080, 1440);
-  g.addColorStop(0, col.bg1); g.addColorStop(1, col.bg2);
-  x.fillStyle = g; x.fillRect(0, 0, 1080, 1440);
+  const g = x.createLinearGradient(0, 0, 1080, 1440); g.addColorStop(0, col.bg1); g.addColorStop(1, col.bg2); x.fillStyle = g; x.fillRect(0, 0, 1080, 1440);
 
-  const ringG = x.createLinearGradient(60, 60, 1020, 1380);
-  ringG.addColorStop(0, col.a); ringG.addColorStop(1, col.b);
-  x.strokeStyle = ringG; x.lineWidth = 10; x.strokeRect(42, 42, 996, 1356);
-  x.strokeStyle = col.a + '66'; x.lineWidth = 2; x.strokeRect(64, 64, 952, 1312);
-
-  x.save(); x.globalAlpha = .11; x.translate(540, 740); x.strokeStyle = col.a; x.lineWidth = 5;
-  for (const rad of [460, 420, 290, 260, 80, 32]) { x.beginPath(); x.arc(0, 0, rad, 0, Math.PI * 2); x.stroke(); }
-  for (let k = 0; k < 20; k++) { x.save(); x.rotate((9 + 18 * k) * Math.PI / 180); x.beginPath(); x.moveTo(0, 80); x.lineTo(0, 460); x.stroke(); x.restore(); }
+  /* Wasserzeichen-Muster */
+  x.save(); x.fillStyle = col.wm; x.font = '800 30px sans-serif'; x.rotate(-22 * Math.PI / 180);
+  for (let y = -400; y < 1800; y += 160) for (let px = -500; px < 1500; px += 340) x.fillText('VISUAL DART · TYLER', px, y);
   x.restore();
 
-  x.fillStyle = col.card; x.fillRect(105, 135, 870, 1170);
-  x.textAlign = 'center';
-  x.fillStyle = col.a; x.font = 'bold 28px sans-serif';
-  x.fillText(pink ? '🦄 PUMMELELFE EDITION · VISUAL DART' : 'VISUAL DART CHAMPIONSHIP', 540, 215);
+  const ringG = x.createLinearGradient(60, 60, 1020, 1380); ringG.addColorStop(0, col.a); ringG.addColorStop(1, col.b);
+  x.strokeStyle = ringG; x.lineWidth = 10; x.strokeRect(42, 42, 996, 1356);
+  x.fillStyle = col.card; x.fillRect(96, 110, 888, 1220);
 
-  x.font = '140px sans-serif';
-  x.fillText(pink ? '🦄' : (isWin ? '🏆' : '🎯'), 540, 380);
+  x.textAlign = 'center'; x.fillStyle = col.a; x.font = 'bold 26px sans-serif';
+  x.fillText(pink ? '🦄 PUMMELELFE EDITION · VISUAL DART BY TYLER' : 'VISUAL DART BY TYLER', 540, 175);
+  const logoImg = $('heroLogo'); if (logoImg && logoImg.complete && logoImg.naturalWidth) x.drawImage(logoImg, 390, 205, 300, 300);
 
-  x.fillStyle = col.t; x.font = 'bold 64px sans-serif';
-  x.fillText(isWin ? 'SIEGERURKUNDE' : 'SPIELERURKUNDE', 540, 495);
+  x.fillStyle = col.t; x.font = 'bold 62px sans-serif'; x.fillText(isWin ? 'SIEGERURKUNDE' : 'SPIELERURKUNDE', 540, 585);
+  x.fillStyle = col.a; x.font = 'bold 80px sans-serif'; x.fillText(r.name, 540, 695, 800);
+  x.fillStyle = col.b; x.font = 'bold 50px sans-serif'; x.fillText(r.result, 540, 770);
 
-  x.fillStyle = col.a; x.font = 'bold 82px sans-serif';
-  x.fillText(r.name, 540, 620, 800);
-
-  x.fillStyle = col.b; x.font = 'bold 52px sans-serif';
-  x.fillText(r.result, 540, 705);
-
-  const box = (lbl, val, bx, by, bw) => {
-    x.fillStyle = pink ? '#fde8f2' : '#13222b';
-    x.fillRect(bx, by, bw, 150);
-    x.strokeStyle = col.a + '55'; x.lineWidth = 2; x.strokeRect(bx, by, bw, 150);
-    x.fillStyle = col.m; x.font = 'bold 22px sans-serif'; x.fillText(lbl, bx + bw/2, by + 48);
-    x.fillStyle = col.t; x.font = 'bold 34px sans-serif'; x.fillText(val, bx + bw/2, by + 106, bw - 24);
-  };
+  const box = (lbl, val, bx, by, bw) => { x.fillStyle = pink ? '#fde8f2' : '#13222b'; x.fillRect(bx, by, bw, 146); x.strokeStyle = col.a + '66'; x.lineWidth = 2; x.strokeRect(bx, by, bw, 146); x.fillStyle = col.m; x.font = 'bold 22px sans-serif'; x.fillText(lbl, bx + bw/2, by + 48); x.fillStyle = col.t; x.font = 'bold 32px sans-serif'; x.fillText(val, bx + bw/2, by + 105, bw - 24); };
   const parts = r.info.split('·').map(s => s.trim());
-  box('DARTS', parts[0] || '—', 155, 775, 240);
-  box('SCHNITT', parts[1] || '—', 420, 775, 240);
-  box('BESTE', parts[2] || '—', 685, 775, 240);
+  box('DARTS', parts[0] || '—', 150, 830, 245); box('SCHNITT', parts[1] || '—', 417, 830, 245); box('BESTE', parts[2] || '—', 684, 830, 245);
 
-  x.fillStyle = col.m; x.font = 'bold 30px sans-serif';
-  x.fillText(r.extra, 540, 995);
-  x.fillText(`${state.mode} · ${new Date().toLocaleDateString('de-DE')}`, 540, 1055);
-  if (pink) { x.fillStyle = col.a; x.font = 'bold 32px sans-serif'; x.fillText('Lizenz zum Pummelelfe-Sein erteilt', 540, 1125); }
-  const note = $('protoNote').value.trim();
-  if (note) { x.fillStyle = col.t; x.font = 'italic 30px sans-serif'; x.fillText(`„${note}“`, 540, 1210, 800); }
+  x.fillStyle = col.m; x.font = 'bold 30px sans-serif'; x.fillText(r.extra, 540, 1045); x.fillText(`${state.mode} · ${new Date().toLocaleDateString('de-DE')}`, 540, 1102);
+  if (pink) { x.fillStyle = col.a; x.font = 'bold 32px sans-serif'; x.fillText('Lizenz zum Pummelelfe-Sein erteilt', 540, 1168); }
+  const note = $('protoNote').value.trim(); if (note) { x.fillStyle = col.t; x.font = 'italic 30px sans-serif'; x.fillText(`„${note}“`, 540, 1245, 800); }
 
-  const url = c.toDataURL('image/png');
-  const bytes = Uint8Array.from(atob(url.split(',')[1]), ch => ch.charCodeAt(0));
+  const url = c.toDataURL('image/png'), bytes = Uint8Array.from(atob(url.split(',')[1]), ch => ch.charCodeAt(0));
   const file = new File([bytes], 'visual-dart-urkunde.png', {type:'image/png'});
   const fallback = () => { $('certImg').src = url; $('certImg').style.display = 'block'; toast('Urkunde erstellt – lang drücken zum Speichern.'); };
-  if (navigator.canShare?.({files:[file]})) navigator.share({files:[file]}).catch(e => { if (e.name !== 'AbortError') fallback(); });
-  else fallback();
+  if (navigator.canShare?.({files:[file]})) navigator.share({files:[file]}).catch(e => { if (e.name !== 'AbortError') fallback(); }); else fallback();
 }
 
-function copyMatchCode() {
-  if (!state) { toast('Kein aktives oder letztes Spiel vorhanden.'); return; }
-  const payload = btoa(unescape(encodeURIComponent(JSON.stringify({mode:state.mode, winner:state.winner, rows:protoRows(), date:new Date().toISOString().slice(0,10)}))));
-  navigator.clipboard?.writeText(payload).then(() => toast('Match-Code kopiert!'), () => toast('Code: ' + payload.slice(0, 28) + '…'));
-}
-function importMatchCode() {
-  const raw = prompt('Match-Code eines Freundes einfügen:');
-  if (!raw) return;
-  try {
-    const d = JSON.parse(decodeURIComponent(escape(atob(raw.trim()))));
-    if (!Array.isArray(d.rows)) throw Error();
-    alert(`Match (${d.mode} · ${d.date}):\n` + d.rows.map(r => `${r.name}: ${r.result} (${r.info})`).join('\n'));
-  } catch(e) { toast('Ungültiger Match-Code.'); }
-}
+function copyMatchCode() { if (!state) { toast('Kein Spiel vorhanden.'); return; } const payload = btoa(unescape(encodeURIComponent(JSON.stringify({mode:state.mode, winner:state.winner, rows:protoRows(), date:new Date().toISOString().slice(0,10)})))); navigator.clipboard?.writeText(payload).then(() => toast('Match-Code kopiert!'), () => toast('Code: ' + payload.slice(0, 28) + '…')); }
+function importMatchCode() { const raw = prompt('Match-Code eines Freundes einfügen:'); if (!raw) return; try { const d = JSON.parse(decodeURIComponent(escape(atob(raw.trim())))); if (!Array.isArray(d.rows)) throw Error(); alert(`Match (${d.mode} · ${d.date}):\n` + d.rows.map(r => `${r.name}: ${r.result} (${r.info})`).join('\n')); } catch(e) { toast('Ungültiger Match-Code.'); } }
+function endGame() { if (confirm('Spiel wirklich beenden?')) { if (state && state.history.length) showProtocol(); state = null; try { localStorage.removeItem('vd-game'); } catch(e) {} wakeLock?.release(); show('home'); } }
 
-function endGame() {
-  if (confirm('Spiel wirklich beenden?')) {
-    if (state && state.history.length) showProtocol();
-    state = null; try { localStorage.removeItem('vd-game'); } catch(e) {} wakeLock?.release(); show('home');
+/* ---------- Eigen-Erkennung des Dartboards ---------- */
+function autoDetectBoard() {
+  if (!stream || !$('video').videoWidth) { toast('Bitte zuerst die Kamera starten.'); return; }
+  const f = grab(), {w, h, gray} = f;
+  let best = null;
+  for (let cy = Math.round(h * .28); cy <= Math.round(h * .72); cy += 12) {
+    for (let cx = Math.round(w * .28); cx <= Math.round(w * .72); cx += 12) {
+      const maxR = Math.min(cx, cy, w - cx, h - cy) * .95;
+      if (maxR < 55) continue;
+      let score = 0;
+      for (let r = Math.round(maxR * .55); r <= maxR; r += 8) {
+        let ringDiff = 0;
+        for (let a = 0; a < 360; a += 15) {
+          const rad = a * Math.PI / 180;
+          const x1 = Math.round(cx + Math.cos(rad) * (r - 5)), y1 = Math.round(cy + Math.sin(rad) * (r - 5));
+          const x2 = Math.round(cx + Math.cos(rad) * (r + 5)), y2 = Math.round(cy + Math.sin(rad) * (r + 5));
+          ringDiff += Math.abs(gray[y2 * w + x2] - gray[y1 * w + x1]);
+        }
+        if (ringDiff > score) { score = ringDiff; best = {cx, cy, r}; }
+      }
+    }
   }
+  if (!best) { toast('Board konnte nicht automatisch erkannt werden.'); return; }
+  calibration = {
+    top: {x: best.cx / w, y: (best.cy - best.r) / h},
+    right: {x: (best.cx + best.r) / w, y: best.cy / h},
+    bottom: {x: best.cx / w, y: (best.cy + best.r) / h},
+    left: {x: (best.cx - best.r) / w, y: best.cy / h}
+  };
+  store(CAL_KEY, calibration);
+  calStatus('Eigen-Erkennung gesetzt – Punkte bei Bedarf feinjustieren.');
+  drawOverlay();
+  toast('Dartboard automatisch erkannt!');
 }
 
 /* ---------- Kamera, Zoom & Auto-Erkennung ---------- */
-function setZoom(z) {
-  settings.zoom = Math.min(3, Math.max(1, +z || 1));
-  store('vd-settings', settings);
-  $('zoomSlider').value = String(settings.zoom);
-  $('zoomLabel').textContent = settings.zoom.toFixed(1) + '×';
-  $('camStage').style.transform = `scale(${settings.zoom})`;
-  drawOverlay();
-}
-$('camWrap').addEventListener('wheel', e => {
-  if (!stream) return;
-  e.preventDefault();
-  setZoom(settings.zoom + (e.deltaY < 0 ? 0.2 : -0.2));
-}, {passive:false});
-
-function syncPip() {
-  const pv = $('pipVideo');
-  if (stream) {
-    if (pv.srcObject !== stream) pv.srcObject = stream;
-    pv.play().catch(() => {});
-    $('pipBadge').textContent = baseline ? 'Ref OK' : 'Live';
-    $('pipInfo').textContent = settings.mode === 'auto' ? 'Auto-Eintrag aktiv' : settings.mode === 'suggest' ? 'Auto-Vorschlag aktiv' : 'Manuell';
-  } else {
-    pv.srcObject = null;
-    $('pipBadge').textContent = 'Aus';
-    $('pipInfo').textContent = 'Kamera starten für gleichzeitige Erkennung.';
-  }
-}
-async function ensureCamAndPip() {
-  if (!stream) await startCamera();
-  syncPip();
-}
-
+function setZoom(z) { settings.zoom = Math.min(3, Math.max(1, +z || 1)); store('vd-settings', settings); $('zoomSlider').value = String(settings.zoom); $('zoomLabel').textContent = settings.zoom.toFixed(1) + '×'; $('camStage').style.transform = `scale(${settings.zoom})`; drawOverlay(); }
+$('camWrap').addEventListener('wheel', e => { if (!stream) return; e.preventDefault(); setZoom(settings.zoom + (e.deltaY < 0 ? 0.2 : -0.2)); }, {passive:false});
+function syncPip() { const pv = $('pipVideo'); if (stream) { if (pv.srcObject !== stream) pv.srcObject = stream; pv.play().catch(() => {}); $('pipBadge').textContent = baseline ? 'Ref OK' : 'Live'; $('pipInfo').textContent = settings.mode === 'auto' ? 'Auto-Eintrag aktiv' : settings.mode === 'suggest' ? 'Auto-Vorschlag aktiv' : 'Manuell'; } else { pv.srcObject = null; $('pipBadge').textContent = 'Aus'; $('pipInfo').textContent = 'Kamera starten für gleichzeitige Erkennung.'; } }
+async function ensureCamAndPip() { if (!stream) await startCamera(); syncPip(); }
 async function startCamera() {
   const v = $('video'), s = $('cameraStatus');
   try {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Error('Kamera braucht HTTPS oder localhost.');
-    stopCamera();
-    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false});
-    v.srcObject = stream;
-    await v.play();
-    setZoom(settings.zoom);
-    syncPip();
-    s.innerHTML = '<strong>Kamera aktiv.</strong> Kalibrieren, Zoom anpassen und Referenz aufnehmen.';
-  } catch(e) {
-    const msg = {NotAllowedError:'Berechtigung verweigert.', NotFoundError:'Keine Kamera gefunden.', NotReadableError:'Kamera wird bereits genutzt.'};
-    s.textContent = msg[e.name] || e.message;
-  }
+    stopCamera(); stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false});
+    v.srcObject = stream; await v.play(); setZoom(settings.zoom); syncPip(); s.innerHTML = '<strong>Kamera aktiv.</strong> Tippe auf „Dartboard automatisch erkennen“ oder kalibriere manuell.';
+  } catch(e) { const msg = {NotAllowedError:'Berechtigung verweigert.', NotFoundError:'Keine Kamera gefunden.', NotReadableError:'Kamera wird bereits genutzt.'}; s.textContent = msg[e.name] || e.message; }
 }
 function stopScan() { scanKey = ''; scanCount = 0; prevFrame = null; }
-function setMode(m) {
-  settings.mode = m; store('vd-settings', settings); stopScan(); syncPip();
-  if (m === 'auto') say(tr('Automatik an.', 'Automatic mode on.'));
-}
-function stopCamera() {
-  stopScan();
-  stream?.getTracks().forEach(t => t.stop());
-  stream = null; baseline = null; dartMask = null; emptyRef = null; waitEmpty = false; detectedHit = null;
-  $('video').srcObject = null;
-  setApply(false); syncPip(); drawOverlay();
-  $('cameraStatus').textContent = 'Kamera gestoppt.';
-}
-function fitVideo() {
-  const v = $('video');
-  if (v.videoWidth) { v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; baseline = null; dartMask = null; emptyRef = null; setTimeout(drawOverlay, 60); }
-}
-$('video').addEventListener('loadedmetadata', fitVideo);
-$('video').addEventListener('resize', fitVideo);
-
+function setMode(m) { settings.mode = m; store('vd-settings', settings); stopScan(); syncPip(); if (m === 'auto') say(tr('Automatik an.', 'Automatic mode on.')); }
+function stopCamera() { stopScan(); stream?.getTracks().forEach(t => t.stop()); stream = null; baseline = null; dartMask = null; emptyRef = null; waitEmpty = false; detectedHit = null; $('video').srcObject = null; setApply(false); syncPip(); drawOverlay(); $('cameraStatus').textContent = 'Kamera gestoppt.'; }
+function fitVideo() { const v = $('video'); if (v.videoWidth) { v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; baseline = null; dartMask = null; emptyRef = null; setTimeout(drawOverlay, 60); } }
+$('video').addEventListener('loadedmetadata', fitVideo); $('video').addEventListener('resize', fitVideo);
 function setCal(k) { calStep = k; stopScan(); toast('Tippe im Bild auf: ' + CAL_NAMES[k]); }
-function calStatus(t) {
-  const n = Object.keys(CAL_NAMES).filter(k => calibration[k]).length;
-  $('calStatus').textContent = t || (n ? `${n}/4 Punkte gesetzt.` : 'Noch nicht kalibriert.');
-}
-function screenToNorm(clientX, clientY) {
-  const el = $('camStage'), r = el.getBoundingClientRect();
-  return {x:(clientX - r.left) / r.width, y:(clientY - r.top) / r.height};
-}
+function calStatus(t) { const n = Object.keys(CAL_NAMES).filter(k => calibration[k]).length; $('calStatus').textContent = t || (n ? `${n}/4 Punkte gesetzt.` : 'Noch nicht kalibriert.'); }
+function screenToNorm(clientX, clientY) { const r = $('camStage').getBoundingClientRect(); return {x:(clientX - r.left) / r.width, y:(clientY - r.top) / r.height}; }
 $('camStage').addEventListener('click', e => {
-  const v = $('video');
-  if (!v.videoWidth) { toast('Bitte zuerst die Kamera starten.'); return; }
+  const v = $('video'); if (!v.videoWidth) { toast('Bitte zuerst die Kamera starten.'); return; }
   const p = screenToNorm(e.clientX, e.clientY);
   if (calStep) { calibration[calStep] = p; calStep = null; calStatus(calPoints() ? 'Gitter prüfen und speichern.' : ''); drawOverlay(); }
   else if (mapPoint(p.x, p.y)) { stopScan(); lastFrame = grab(); propose(mapPoint(p.x, p.y), 'Manuell gesetzt'); }
   else toast('Wähle zuerst einen Kalibrierpunkt.');
 });
-function saveCalibration() {
-  if (!mapPoint(.5, .5)) { toast('Bitte alle vier Punkte korrekt setzen.'); return; }
-  store(CAL_KEY, calibration);
-  calStatus('Kalibrierung gespeichert.');
-}
-function resetCalibration() {
-  calibration = {}; detectedHit = null;
-  try { localStorage.removeItem(CAL_KEY); } catch(e) {}
-  setApply(false); calStatus(); drawOverlay();
-}
+function saveCalibration() { if (!mapPoint(.5, .5)) { toast('Bitte alle vier Punkte korrekt setzen.'); return; } store(CAL_KEY, calibration); calStatus('Kalibrierung gespeichert.'); }
+function resetCalibration() { calibration = {}; detectedHit = null; try { localStorage.removeItem(CAL_KEY); } catch(e) {} setApply(false); calStatus(); drawOverlay(); }
 
 const BOARD = {top:[0,-1], right:[1,0], bottom:[0,1], left:[-1,0]};
 function homography(from, to) {
-  const M = [];
-  from.forEach(([x, y], i) => {
-    const [X, Y] = to[i];
-    M.push([x, y, 1, 0, 0, 0, -x*X, -y*X, X], [0, 0, 0, x, y, 1, -x*Y, -y*Y, Y]);
-  });
-  for (let c = 0; c < 8; c++) {
-    let p = c;
-    for (let r = c + 1; r < 8; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
-    if (Math.abs(M[p][c]) < 1e-9) return null;
-    [M[c], M[p]] = [M[p], M[c]];
-    for (let r = 0; r < 8; r++) {
-      if (r === c) continue;
-      const f = M[r][c] / M[c][c];
-      for (let k = c; k < 9; k++) M[r][k] -= f * M[c][k];
-    }
-  }
-  const h = M.map((row, i) => row[8] / row[i]);
-  return (x, y) => { const w = h[6]*x + h[7]*y + 1; return [(h[0]*x + h[1]*y + h[2]) / w, (h[3]*x + h[4]*y + h[5]) / w]; };
+  const M = []; from.forEach(([x, y], i) => { const [X, Y] = to[i]; M.push([x, y, 1, 0, 0, 0, -x*X, -y*X, X], [0, 0, 0, x, y, 1, -x*Y, -y*Y, Y]); });
+  for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-9) return null; [M[c], M[p]] = [M[p], M[c]]; for (let r = 0; r < 8; r++) { if (r === c) continue; const f = M[r][c] / M[c][c]; for (let k = c; k < 9; k++) M[r][k] -= f * M[c][k]; } }
+  const h = M.map((row, i) => row[8] / row[i]); return (x, y) => { const w = h[6]*x + h[7]*y + 1; return [(h[0]*x + h[1]*y + h[2]) / w, (h[3]*x + h[4]*y + h[5]) / w]; };
 }
-function calPoints() {
-  const keys = Object.keys(BOARD);
-  if (!keys.every(k => calibration[k])) return null;
-  const pts = keys.map(k => [calibration[k].x, calibration[k].y]);
-  const ok = pts.every((a, i) => {
-    const b = pts[(i+1) % 4], c = pts[(i+2) % 4];
-    return (b[0]-a[0]) * (c[1]-b[1]) - (b[1]-a[1]) * (c[0]-b[0]) > 0;
-  });
-  return ok ? pts : null;
-}
-function toBoard(px, py) {
-  const pts = calPoints(), H = pts && homography(pts, Object.values(BOARD));
-  if (!H) return null;
-  const [a, b] = H(px, py);
-  return {a, b};
-}
+function calPoints() { const keys = Object.keys(BOARD); if (!keys.every(k => calibration[k])) return null; const pts = keys.map(k => [calibration[k].x, calibration[k].y]); return pts.every((a, i) => { const b = pts[(i+1) % 4], c = pts[(i+2) % 4]; return (b[0]-a[0]) * (c[1]-b[1]) - (b[1]-a[1]) * (c[0]-b[0]) > 0; }) ? pts : null; }
+function toBoard(px, py) { const pts = calPoints(), H = pts && homography(pts, Object.values(BOARD)); if (!H) return null; const [a, b] = H(px, py); return {a, b}; }
 function mapPoint(px, py) {
-  const q = toBoard(px, py);
-  if (!q) return null;
-  const d = Math.hypot(q.a, q.b);
-  const angle = (Math.atan2(q.b, q.a) * 180 / Math.PI + 450) % 360;
+  const q = toBoard(px, py); if (!q) return null;
+  const d = Math.hypot(q.a, q.b), angle = (Math.atan2(q.b, q.a) * 180 / Math.PI + 450) % 360;
   let number = SECTORS[Math.floor((angle + 9) / 18) % 20], m = 1;
-  if (d <= 0.0374) { number = 25; m = 2; }
-  else if (d <= 0.0935) number = 25;
-  else if (d > 1) number = 0;
-  else if (d >= 0.953) m = 2;
-  else if (d >= 0.582 && d <= 0.629) m = 3;
+  if (d <= 0.0374) { number = 25; m = 2; } else if (d <= 0.0935) number = 25; else if (d > 1) number = 0; else if (d >= 0.953) m = 2; else if (d >= 0.582 && d <= 0.629) m = 3;
   const code = number === 0 ? 'MISS' : number === 25 ? (m === 2 ? 'BULL' : '25') : ['S','D','T'][m - 1] + number;
   return {number, mult:m, score:scoreOf(number, m), code, px, py};
 }
-
 function grab() {
-  const v = $('video'), c = document.createElement('canvas');
-  c.width = 640; c.height = Math.round(640 * v.videoHeight / v.videoWidth);
-  const ctx = c.getContext('2d', {willReadFrequently:true});
-  const z = settings.zoom, sw = v.videoWidth / z, sh = v.videoHeight / z;
+  const v = $('video'), c = document.createElement('canvas'); c.width = 640; c.height = Math.round(640 * v.videoHeight / v.videoWidth);
+  const ctx = c.getContext('2d', {willReadFrequently:true}), z = settings.zoom, sw = v.videoWidth / z, sh = v.videoHeight / z;
   ctx.drawImage(v, (v.videoWidth - sw) / 2, (v.videoHeight - sh) / 2, sw, sh, 0, 0, c.width, c.height);
-  const d = ctx.getImageData(0, 0, c.width, c.height).data;
-  const n = c.width * c.height, gray = new Float32Array(n), rg = new Float32Array(n), gb = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const r = d[i*4], g = d[i*4+1], b = d[i*4+2];
-    gray[i] = .3 * r + .59 * g + .11 * b;
-    rg[i] = r - g; gb[i] = g - b;
-  }
+  const d = ctx.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height, gray = new Float32Array(n), rg = new Float32Array(n), gb = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const r = d[i*4], g = d[i*4+1], b = d[i*4+2]; gray[i] = .3 * r + .59 * g + .11 * b; rg[i] = r - g; gb[i] = g - b; }
   return {w:c.width, h:c.height, gray, rg, gb};
 }
-function captureBaseline() {
-  if (!stream || !$('video').videoWidth) { toast('Bitte zuerst Kamera starten.'); return; }
-  baseline = grab(); dartMask = null; detectedHit = null; stopScan(); waitEmpty = false;
-  if (!state || state.dart === 0 || !emptyRef) emptyRef = baseline;
-  setApply(false); syncPip(); drawOverlay();
-  $('analysisStatus').textContent = 'Referenz gespeichert. Jetzt einen Dart werfen.';
-}
-
-function thresholdFor() {
-  return settings.sensitivity === 'high' ? 24 : settings.sensitivity === 'low' ? 42 : 32;
-}
-
+function captureBaseline() { if (!stream || !$('video').videoWidth) { toast('Bitte zuerst Kamera starten.'); return; } baseline = grab(); dartMask = null; detectedHit = null; stopScan(); waitEmpty = false; if (!state || state.dart === 0 || !emptyRef) emptyRef = baseline; setApply(false); syncPip(); drawOverlay(); $('analysisStatus').textContent = 'Referenz gespeichert. Jetzt einen Dart werfen.'; }
+function thresholdFor() { return settings.sensitivity === 'high' ? 24 : settings.sensitivity === 'low' ? 42 : 32; }
 function findTip(a, b, ignoreMask) {
-  const {w, h} = a, n = w * h, thr = thresholdFor();
-  let shift = 0;
-  for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i];
-  shift /= n;
-  const on = new Uint8Array(n);
-  let changed = 0;
-  for (let i = 0; i < n; i++) {
-    if (ignoreMask && ignoreMask[i]) continue;
-    const dL = Math.abs(b.gray[i] - a.gray[i] - shift);
-    const dC = 0.35 * (Math.abs(b.rg[i] - a.rg[i]) + Math.abs(b.gb[i] - a.gb[i]));
-    if (dL + dC > thr * 1.25) { on[i] = 1; changed++; }
-  }
+  const {w, h} = a, n = w * h, thr = thresholdFor(); let shift = 0; for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i]; shift /= n;
+  const on = new Uint8Array(n); let changed = 0;
+  for (let i = 0; i < n; i++) { if (ignoreMask && ignoreMask[i]) continue; const dL = Math.abs(b.gray[i] - a.gray[i] - shift), dC = 0.35 * (Math.abs(b.rg[i] - a.rg[i]) + Math.abs(b.gb[i] - a.gb[i])); if (dL + dC > thr * 1.25) { on[i] = 1; changed++; } }
   if (changed > n * .22) return {error:'Zu viel Bewegung oder Lichtwechsel.'};
   let best = [];
-  for (let s = 0; s < n; s++) {
-    if (!on[s]) continue;
-    const blob = [s]; on[s] = 0;
-    for (let k = 0; k < blob.length; k++) {
-      const i = blob[k], x = i % w;
-      for (const j of [x > 0 ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w, i-w-1, i-w+1, i+w-1, i+w+1]) if (j >= 0 && j < n && on[j]) { on[j] = 0; blob.push(j); }
-    }
-    if (blob.length > best.length) best = blob;
-  }
+  for (let s = 0; s < n; s++) { if (!on[s]) continue; const blob = [s]; on[s] = 0; for (let k = 0; k < blob.length; k++) { const i = blob[k], x = i % w; for (const j of [x > 0 ? i-1 : -1, x < w-1 ? i+1 : -1, i-w, i+w, i-w-1, i-w+1, i+w-1, i+w+1]) if (j >= 0 && j < n && on[j]) { on[j] = 0; blob.push(j); } } if (blob.length > best.length) best = blob; }
   if (best.length < 48) return {none:true, error:'Keine deutliche Änderung erkannt.'};
-  const pts = best.map(i => [i % w, Math.floor(i / w)]);
-  const mx = pts.reduce((s, p) => s + p[0], 0) / pts.length, my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
-  let xx = 0, yy = 0, xy = 0;
-  for (const [x, y] of pts) { xx += (x-mx)**2; yy += (y-my)**2; xy += (x-mx)*(y-my); }
+  const pts = best.map(i => [i % w, Math.floor(i / w)]), mx = pts.reduce((s, p) => s + p[0], 0) / pts.length, my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  let xx = 0, yy = 0, xy = 0; for (const [x, y] of pts) { xx += (x-mx)**2; yy += (y-my)**2; xy += (x-mx)*(y-my); }
   const th = .5 * Math.atan2(2*xy, xx - yy), cx = Math.cos(th), cy = Math.sin(th);
   const proj = pts.map(([x, y]) => ({x, y, l:(x-mx)*cx + (y-my)*cy, s:-(x-mx)*cy + (y-my)*cx})).sort((p, q) => p.l - q.l);
-  const k = Math.max(4, Math.floor(proj.length * .12));
-  const width = list => Math.max(...list.map(p => p.s)) - Math.min(...list.map(p => p.s));
+  const k = Math.max(4, Math.floor(proj.length * .12)), width = list => Math.max(...list.map(p => p.s)) - Math.min(...list.map(p => p.s));
   let tip = width(proj.slice(0, k)) <= width(proj.slice(-k)) ? proj[0] : proj[proj.length - 1];
   const first = proj[0], last = proj[proj.length - 1];
-  if (settings.camSide !== 'front' && Math.abs(last.x - first.x) > .25 * Math.hypot(last.x - first.x, last.y - first.y)) {
-    const leftEnd = first.x < last.x ? first : last, rightEnd = leftEnd === first ? last : first;
-    tip = settings.camSide === 'left' ? leftEnd : rightEnd;
-  }
+  if (settings.camSide !== 'front' && Math.abs(last.x - first.x) > .25 * Math.hypot(last.x - first.x, last.y - first.y)) { const leftEnd = first.x < last.x ? first : last, rightEnd = leftEnd === first ? last : first; tip = settings.camSide === 'left' ? leftEnd : rightEnd; }
   return {px:tip.x / w, py:tip.y / h, size:best.length / n, blob:best};
 }
-
-function analyseFrame(silent) {
-  if (!baseline || !stream) { if (!silent) toast('Kamera starten und Referenz aufnehmen.'); return; }
-  if (!mapPoint(.5, .5)) { if (!silent) toast('Bitte zuerst alle 4 Punkte kalibrieren.'); return; }
-  const frame = grab(), tip = findTip(baseline, frame, dartMask);
-  if (tip.error) {
-    scanKey = ''; scanCount = 0;
-    $('camDetectionBadge').textContent = 'Kein Treffer';
-    if (!silent) $('analysisStatus').textContent = tip.error;
-    return;
-  }
-  const hit = mapPoint(tip.px, tip.py);
-  lastFrame = frame;
-  propose(hit, 'Treffer-Vorschlag');
-}
-function setApply(on) {
-  $('applyDetectedBtn').disabled = !on;
-  $('applyAndConfirmBtn').disabled = !on || !state;
-  if (!on) $('camDetectionBadge').textContent = 'Bereit';
-}
-function propose(hit, title) {
-  detectedHit = hit;
-  setApply(true); drawOverlay();
-  $('camDetectionBadge').textContent = `${hit.code} · ${hit.score}`;
-  $('pipBadge').textContent = `${hit.code}`;
-  $('analysisStatus').innerHTML = `<strong>${title}: ${hit.code} (${hit.score} Punkte)</strong> Kurz prüfen oder übernehmen.`;
-}
+function analyseFrame(silent) { if (!baseline || !stream) { if (!silent) toast('Kamera starten und Referenz aufnehmen.'); return; } if (!mapPoint(.5, .5)) { if (!silent) toast('Bitte zuerst alle 4 Punkte kalibrieren.'); return; } const frame = grab(), tip = findTip(baseline, frame, dartMask); if (tip.error) { scanKey = ''; scanCount = 0; $('camDetectionBadge').textContent = 'Kein Treffer'; if (!silent) $('analysisStatus').textContent = tip.error; return; } lastFrame = frame; propose(mapPoint(tip.px, tip.py), 'Treffer-Vorschlag'); }
+function setApply(on) { $('applyDetectedBtn').disabled = !on; $('applyAndConfirmBtn').disabled = !on || !state; if (!on) $('camDetectionBadge').textContent = 'Bereit'; }
+function propose(hit, title) { detectedHit = hit; setApply(true); drawOverlay(); $('camDetectionBadge').textContent = `${hit.code} · ${hit.score}`; $('pipBadge').textContent = hit.code; $('analysisStatus').innerHTML = `<strong>${title}: ${hit.code} (${hit.score} Punkte)</strong> Kurz prüfen oder übernehmen.`; }
 function applyDetectedThrow(book) {
-  if (!detectedHit) return;
-  if (!state) { toast('Bitte zuerst ein Spiel starten.'); return; }
-  const h = detectedHit;
-  detectedHit = null;
-  if (lastFrame && baseline) {
-    const tip = findTip(baseline, lastFrame, dartMask);
-    if (tip.blob) {
-      if (!dartMask) dartMask = new Uint8Array(lastFrame.w * lastFrame.h);
-      for (const idx of tip.blob) dartMask[idx] = 1;
-    }
-  }
-  setApply(false); drawOverlay();
-  if (!book) show('game');
-  lastNumber = h.number;
-  setMult(h.mult);
+  if (!detectedHit) return; if (!state) { toast('Bitte zuerst ein Spiel starten.'); return; }
+  const h = detectedHit; detectedHit = null;
+  if (lastFrame && baseline) { const tip = findTip(baseline, lastFrame, dartMask); if (tip.blob) { if (!dartMask) dartMask = new Uint8Array(lastFrame.w * lastFrame.h); for (const idx of tip.blob) dartMask[idx] = 1; } }
+  setApply(false); drawOverlay(); if (!book) show('game'); lastNumber = h.number; setMult(h.mult);
   if (!book) { say(mLabel(h.number, h.mult)); return; }
   if (confirmThrow()) $('analysisStatus').innerHTML = `<strong>Gebucht: ${h.code} (${h.score}).</strong> Nächsten Dart werfen.`;
 }
-
 function drawOverlay() {
-  const c = $('overlay'), v = $('video'), k = window.devicePixelRatio || 1;
-  const W = v.clientWidth, H = v.clientHeight;
-  if (!W) return;
-  c.width = W * k; c.height = H * k;
-  const ctx = c.getContext('2d');
-  ctx.scale(k, k);
-  ctx.font = 'bold 12px sans-serif';
-  const dot = (p, label, color, r) => {
-    const x = p.x * W, y = p.y * H;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.fillText(label, Math.min(x + 9, W - 70), Math.max(14, y - 9));
-  };
+  const c = $('overlay'), v = $('video'), k = window.devicePixelRatio || 1, W = v.clientWidth, H = v.clientHeight;
+  if (!W) return; c.width = W * k; c.height = H * k; const ctx = c.getContext('2d'); ctx.scale(k, k); ctx.font = 'bold 12px sans-serif';
+  const dot = (p, label, color, r) => { const x = p.x * W, y = p.y * H; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillText(label, Math.min(x + 9, W - 70), Math.max(14, y - 9)); };
   const pts = calPoints(), P = pts && homography(Object.values(BOARD), pts);
-  if (P) {
-    ctx.strokeStyle = '#65f0b2aa'; ctx.lineWidth = 1;
-    const line = list => { ctx.beginPath(); list.forEach(([a, b], i) => { const [x, y] = P(a, b); ctx[i ? 'lineTo' : 'moveTo'](x * W, y * H); }); ctx.stroke(); };
-    const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];
-    for (const r of [1, .953, .629, .582, .0935, .0374]) line([...Array(73)].map((_, i) => at(i * 5, r)));
-    for (let d = 9; d < 360; d += 18) line([at(d, .0935), at(d, 1)]);
-  }
+  if (P) { ctx.strokeStyle = '#65f0b2aa'; ctx.lineWidth = 1; const line = list => { ctx.beginPath(); list.forEach(([a, b], i) => { const [x, y] = P(a, b); ctx[i ? 'lineTo' : 'moveTo'](x * W, y * H); }); ctx.stroke(); }; const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r]; for (const r of [1, .953, .629, .582, .0935, .0374]) line([...Array(73)].map((_, i) => at(i * 5, r))); for (let d = 9; d < 360; d += 18) line([at(d, .0935), at(d, 1)]); }
   for (const [key, p] of Object.entries(calibration)) dot(p, CAL_NAMES[key], '#a56bff', 5);
   if (detectedHit) dot({x:detectedHit.px, y:detectedHit.py}, `${detectedHit.code} (${detectedHit.score})`, '#e5c46b', 11);
 }
-
-function changed(a, b) {
-  const n = a.gray.length;
-  let shift = 0, c = 0;
-  for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i];
-  shift /= n;
-  for (let i = 0; i < n; i++) if (Math.abs(b.gray[i] - a.gray[i] - shift) > 32) c++;
-  return c / n;
-}
+function changed(a, b) { const n = a.gray.length; let shift = 0, c = 0; for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i]; shift /= n; for (let i = 0; i < n; i++) if (Math.abs(b.gray[i] - a.gray[i] - shift) > 32) c++; return c / n; }
 function tick() {
-  const mode = settings.mode;
-  const activeTab = $('camera').classList.contains('active') || $('game').classList.contains('active');
+  const mode = settings.mode, activeTab = $('camera').classList.contains('active') || $('game').classList.contains('active');
   if (mode === 'manual' || !stream || !emptyRef || calStep || document.hidden || !activeTab || !mapPoint(.5, .5)) return;
   if (mode === 'auto' && (!state || state.winner !== null)) return;
-  const frame = grab(), still = prevFrame && changed(prevFrame, frame) < .0015;
-  prevFrame = frame;
+  const frame = grab(), still = prevFrame && changed(prevFrame, frame) < .0015; prevFrame = frame;
   if (!still) { scanKey = ''; scanCount = 0; return; }
-  if (waitEmpty) {
-    if (findTip(emptyRef, frame, null).none) {
-      baseline = frame; dartMask = null; waitEmpty = false; detectedHit = null; setApply(false); syncPip(); drawOverlay();
-      $('analysisStatus').textContent = 'Board ist frei. Nächster Wurf.';
-    }
-    return;
-  }
+  if (waitEmpty) { if (findTip(emptyRef, frame, null).none) { baseline = frame; dartMask = null; waitEmpty = false; detectedHit = null; setApply(false); syncPip(); drawOverlay(); $('analysisStatus').textContent = 'Board ist frei. Nächster Wurf.'; } return; }
   if (!baseline || (mode === 'suggest' && detectedHit)) return;
-  const tip = findTip(baseline, frame, dartMask);
-  if (tip.error || tip.size > .07) { scanKey = ''; scanCount = 0; return; }
-  const q = toBoard(tip.px, tip.py);
-  if (!q || Math.hypot(q.a, q.b) > 1.35) return;
+  const tip = findTip(baseline, frame, dartMask); if (tip.error || tip.size > .07) { scanKey = ''; scanCount = 0; return; }
+  const q = toBoard(tip.px, tip.py); if (!q || Math.hypot(q.a, q.b) > 1.35) return;
   const hit = mapPoint(tip.px, tip.py);
   if (scanKey !== hit.code) { scanKey = hit.code; scanCount = 1; return; }
-  scanCount++;
-  const needed = mode === 'auto' ? 3 : 2;
+  scanCount++; const needed = mode === 'auto' ? 3 : 2;
   $('camDetectionBadge').textContent = `Stabilisiere ${hit.code} (${scanCount}/${needed})`;
   if (scanCount < needed) return;
-  scanKey = ''; scanCount = 0; lastFrame = frame;
-  propose(hit, 'Auto-Treffer');
+  scanKey = ''; scanCount = 0; lastFrame = frame; propose(hit, 'Auto-Treffer');
   if (mode === 'auto') applyDetectedThrow(true);
 }
 setInterval(tick, 650);
-
-function camUndo() {
-  undo();
-  waitEmpty = false; baseline = lastFrame; dartMask = null; detectedHit = null; stopScan(); setApply(false); drawOverlay();
-}
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (stream) { stopCamera(); $('cameraStatus').textContent = 'Kamera aus Datenschutzgründen beendet.'; } return; }
-  keepAwake();
-  if (stream) {
-    if (stream.getTracks().some(t => t.readyState === 'ended')) stopCamera();
-    else { $('video').play().catch(() => {}); syncPip(); }
-  }
-  drawOverlay();
-});
+function camUndo() { undo(); waitEmpty = false; baseline = lastFrame; dartMask = null; detectedHit = null; stopScan(); setApply(false); drawOverlay(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (stream) { stopCamera(); $('cameraStatus').textContent = 'Kamera aus Datenschutzgründen beendet.'; } return; } keepAwake(); if (stream) { if (stream.getTracks().some(t => t.readyState === 'ended')) stopCamera(); else { $('video').play().catch(() => {}); syncPip(); } } drawOverlay(); });
 window.addEventListener('resize', drawOverlay);
 
 $('numbers').innerHTML = [...Array(20)].map((_, i) => `<button onclick="choose(${i+1})">${i+1}</button>`).join('') + '<button style="grid-column:span 2" onclick="chooseBull(1)">BULL 25</button><button style="grid-column:span 3;background:#2b1d49;border-color:#a56bff" onclick="chooseBull(2)">🎯 BULLSEYE 50</button>';
-setPink(settings.pink === true);
-setZoom(settings.zoom);
-calStatus();
-state = load('vd-game', null);
-if (!validGame(state)) state = null;
+setPink(settings.pink === true); setZoom(settings.zoom); calStatus();
+state = load('vd-game', null); if (!validGame(state)) state = null;
 if (state) { $('gameTitle').textContent = state.mode; render(); toast('Laufendes Spiel wiederhergestellt (Tab „Spiel“).'); }
 </script>
 </body>

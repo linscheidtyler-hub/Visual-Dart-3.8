@@ -18,7 +18,7 @@ button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#080d12ed;backdrop-filter:blur(16px);border-bottom:1px solid #24423e;padding-top:calc(9px + env(safe-area-inset-top))}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:50px;height:50px;object-fit:contain;border-radius:11px;background:#0b1318;border:1px solid #294c45}
+.brand img{width:50px;height:50px;object-fit:cover;border-radius:11px;background:#0b1318;border:1px solid #294c45}
 .brand strong{display:block;font-size:15px;letter-spacing:1.6px}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
 .tag{border:1px solid #28775b;color:var(--green2);border-radius:20px;padding:5px 9px;font-size:10px;letter-spacing:1px}
@@ -38,6 +38,7 @@ main{max-width:780px;margin:auto;padding:16px}
 .btn.sm{padding:8px 10px;font-size:12px;border-radius:10px}
 .btn.primary{background:linear-gradient(100deg,#13a86d,#7651d4);border:0;color:#fff}
 .btn.ghost{background:#101820;border-color:#34434a}
+.btn.active-mode{border-color:var(--gold);box-shadow:0 0 0 1px #e5c46b66}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .field{width:100%;border:1px solid #34564e;border-radius:12px;background:#0b1318;color:var(--txt);padding:12px;font-size:16px}
 .label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
@@ -57,8 +58,9 @@ main{max-width:780px;margin:auto;padding:16px}
 .navbtn{border:0;background:transparent;color:#80958f;padding:6px 2px;font-size:10px}
 .navbtn b{display:block;font-size:18px;margin-bottom:2px}
 .navbtn.active{color:var(--green2)}
-.camwrap{position:relative;overflow:hidden;border-radius:13px;border:1px solid #31534b;background:#05090c;touch-action:manipulation}
-.camstage{transform-origin:center center;transition:transform .12s ease-out;will-change:transform}
+.camwrap{position:relative;overflow:hidden;border-radius:13px;border:1px solid #31534b;background:#05090c;touch-action:none}
+.camstage{transform-origin:center center;transition:transform .1s ease-out;will-change:transform;cursor:grab}
+.camstage:active{cursor:grabbing}
 video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#05090c;display:block}
 .camwrap canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pip{display:flex;gap:12px;align-items:center;background:#0a1418;border:1px solid #2c5b4f;border-radius:15px;padding:10px;margin:10px 0}
@@ -66,7 +68,7 @@ video{width:100%;aspect-ratio:4/3;object-fit:contain;background:#05090c;display:
 .pip-box video{width:100%;height:100%;object-fit:cover}
 .status{border-radius:10px;background:#0c1719;padding:10px;color:var(--muted);font-size:12px}
 .status strong{color:var(--green2)}
-.logo-big{width:min(280px,78%);aspect-ratio:1;object-fit:contain;display:block;margin:4px auto 12px;border-radius:18px;box-shadow:0 0 40px #22d58b26;background:#080d12}
+.logo-big{width:min(280px,78%);aspect-ratio:1;object-fit:cover;display:block;margin:4px auto 12px;border-radius:18px;box-shadow:0 0 40px #22d58b26;background:#080d12}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#21352e;border:1px solid #3d8065;border-radius:12px;padding:10px 14px;z-index:30;display:none;max-width:90%;text-align:center}
 .toast.show{display:block}
 .celebrate{position:fixed;inset:0;background:#060b10ed;z-index:40;display:none;align-items:center;justify-content:center;padding:22px}
@@ -100,7 +102,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <img id="brandLogo" width="50" height="50" alt="Visual Dart by Tyler Logo">
     <div><strong>VISUAL DART</strong><small>BY TYLER · AUTO BOARD</small></div>
   </div>
-  <span class="tag">VERSION 4.2 · BOARD AI</span>
+  <span class="tag">VERSION 4.3 · LIVE GRID</span>
 </header>
 
 <main>
@@ -108,7 +110,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <div class="hero">
       <div class="eyebrow">WELCOME BACK, TYLER</div>
       <h1>Dein Spiel.<br><span style="color:var(--green2)">Dein Treffer.</span></h1>
-      <p>Eigen-Erkennung des Dartboards, Zoom, Mini-Cam, Wasserzeichen-Urkunden und FaceTime-Ansicht.</p>
+      <p>Live-Overlay verschieben, Punkte einzeln ziehen, Auto-Kalibrierung (12 · 3 · 11 · 6) und FaceTime-Ansicht.</p>
     </div>
     <div class="card" style="text-align:center">
       <img id="heroLogo" class="logo-big" width="512" height="512" alt="Visual Dart by Tyler">
@@ -124,7 +126,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
     </div>
     <div class="grid">
-      <div class="card"><div class="eyebrow">BOARD AI</div><h3>🎯 Eigen-Erkennung</h3><p class="tiny">Erkennt das Board automatisch aus dem Kamerabild und setzt die 4 Kalibrierpunkte vor.</p></div>
+      <div class="card"><div class="eyebrow">LIVE GRID</div><h3>✋ Overlay mitführen</h3><p class="tiny">Ziehe das Board-Overlay direkt in die Mitte und passe 12, 3, 11 und 6 einzeln an.</p></div>
       <div class="card"><div class="eyebrow">WATERMARK</div><h3>💧 Wasserzeichen</h3><p class="tiny">Dezentes Hintergrund-Wasserzeichen in App und Urkunden (hell/rosé im Pummelelfe-Modus).</p></div>
     </div>
   </section>
@@ -188,12 +190,18 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
   <section id="camera" class="view">
     <div class="hero">
-      <div class="eyebrow">BOARD AI · ZOOM &amp; CALIBRATION</div>
+      <div class="eyebrow">LIVE OVERLAY · ZOOM &amp; CALIBRATION</div>
       <h1>Kamera- &amp; Board-Erkennung</h1>
-      <p>Lass das Dartboard automatisch erkennen oder tippe die 4 Punkte bei <strong>20, 6, 3 und 11</strong> manuell nach.</p>
+      <p>Ziehe das Overlay in die Board-Mitte, passe <strong>12 · 3 · 11 · 6</strong> einzeln an oder nutze die Auto-Kalibrierung.</p>
     </div>
     <div class="card">
       <div class="row between"><h3>Live-Kamera</h3><span class="pill" id="camDetectionBadge">Bereit</span></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm primary" onclick="autoDetectBoard()">🎯 Auto-Kalibrieren (12·3·11·6)</button>
+        <button class="btn sm active-mode" id="btnDragPoints" onclick="setInteractMode('points')">✋ Punkte ziehen</button>
+        <button class="btn sm ghost" id="btnDragGrid" onclick="setInteractMode('grid')">✥ Overlay verschieben</button>
+        <button class="btn sm ghost" onclick="resetOverlayOffset()">Mitte reset</button>
+      </div>
       <div class="camwrap" id="camWrap" style="margin-top:8px">
         <div class="camstage" id="camStage">
           <video id="video" playsinline autoplay muted></video>
@@ -213,8 +221,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
       </div>
       <p id="cameraStatus" class="status" style="margin-top:10px">Noch nicht gestartet. Für den Kamerazugriff ist HTTPS oder localhost erforderlich.</p>
 
-      <h3 style="margin-top:16px">1. Eigen-Erkennung &amp; Kalibrierung</h3>
-      <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="autoDetectBoard()">🎯 Dartboard automatisch erkennen</button>
+      <h3 style="margin-top:16px">1. Kalibrierung (12 · 3 · 11 · 6)</h3>
       <label><span class="label">Wo steht die Kamera (vom Werfer aus gesehen)?</span>
         <select id="camSide" class="field" onchange="settings.camSide=this.value;store('vd-settings',settings)">
           <option value="left">Schräg links</option>
@@ -223,9 +230,9 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         </select>
       </label>
       <div class="calpoints" style="margin-top:8px">
-        <button class="btn" onclick="setCal('top')">① 20 (oben)</button>
-        <button class="btn" onclick="setCal('right')">② 6 (rechts)</button>
-        <button class="btn" onclick="setCal('bottom')">③ 3 (unten)</button>
+        <button class="btn" onclick="setCal('top')">① 12 (oben)</button>
+        <button class="btn" onclick="setCal('right')">② 3 (rechts)</button>
+        <button class="btn" onclick="setCal('bottom')">③ 6 (unten)</button>
         <button class="btn" onclick="setCal('left')">④ 11 (links)</button>
       </div>
       <p id="calStatus" class="status" style="margin-top:8px">Noch nicht kalibriert.</p>
@@ -342,16 +349,17 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 const $ = id => document.getElementById(id);
 if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw Error('Einbetten nicht erlaubt'); }
 
+/* Logo ohne obere/untere weiße Ränder – sauber zugeschnitten */
 function makeLogoDataUrl(pink) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const x = c.getContext('2d');
-  const bg = x.createRadialGradient(256, 210, 40, 256, 256, 300);
-  if (pink) { bg.addColorStop(0, '#fff7fb'); bg.addColorStop(1, '#f7d8e9'); }
-  else { bg.addColorStop(0, '#132622'); bg.addColorStop(1, '#080d12'); }
+  const bg = x.createRadialGradient(256, 256, 30, 256, 256, 310);
+  if (pink) { bg.addColorStop(0, '#fff7fb'); bg.addColorStop(1, '#f4cfe3'); }
+  else { bg.addColorStop(0, '#142924'); bg.addColorStop(1, '#080d12'); }
   x.fillStyle = bg; x.fillRect(0, 0, 512, 512);
-  x.save(); x.translate(256, 215);
+  x.save(); x.translate(256, 232); x.scale(1.24, 1.24);
   const gCol = pink ? '#e64f9b' : '#21d58b', pCol = pink ? '#c22f7c' : '#a56bff', lineCol = pink ? '#b9598a' : '#356d5c';
-  x.strokeStyle = lineCol; x.lineWidth = 2;
+  x.strokeStyle = lineCol; x.lineWidth = 2.2;
   for (const r of [145, 118, 86, 56]) { x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke(); }
   for (let i = 0; i < 20; i++) { const a = (i * 18 - 9) * Math.PI / 180; x.beginPath(); x.moveTo(Math.cos(a)*35, Math.sin(a)*35); x.lineTo(Math.cos(a)*145, Math.sin(a)*145); x.stroke(); }
   x.fillStyle = pink ? '#fff' : '#0c161a'; x.strokeStyle = pCol; x.lineWidth = 5;
@@ -364,8 +372,9 @@ function makeLogoDataUrl(pink) {
   bar.addColorStop(0, gCol); bar.addColorStop(0.5, pink ? '#fff' : '#d8fff0'); bar.addColorStop(1, pCol);
   x.fillStyle = bar; x.beginPath(); x.moveTo(-22, -45); x.lineTo(22, -45); x.lineTo(14, 48); x.lineTo(0, 98); x.lineTo(-14, 48); x.closePath(); x.fill();
   x.restore();
-  x.textAlign = 'center'; x.fillStyle = pink ? '#3d2b36' : '#ffffff'; x.font = '900 44px sans-serif'; x.fillText('VISUAL DART', 256, 424);
-  x.fillStyle = pink ? '#9e2666' : '#9bb1aa'; x.font = '700 18px sans-serif'; x.fillText('BY TYLER · WEB APP', 256, 458);
+  x.textAlign = 'center';
+  x.fillStyle = pink ? '#3d2b36' : '#ffffff'; x.font = '900 44px sans-serif'; x.fillText('VISUAL DART', 256, 444);
+  x.fillStyle = pink ? '#9e2666' : '#9bb1aa'; x.font = '700 18px sans-serif'; x.fillText('BY TYLER · WEB APP', 256, 478);
   return c.toDataURL('image/png');
 }
 
@@ -386,8 +395,8 @@ function applyLogoTheme(pink) {
 const SECTORS = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 const CRICKET = [15,16,17,18,19,20,25];
 const FEMALE = /\b(female|woman|frau|samantha|victoria|karen|ava|zira|fiona|anna|helena|petra|katja|marlene|hedda|vicki|allison|susan|moira|tessa|aria|jenny|sandy|shelley|flo)\b|google deutsch/i;
-const CAL_KEY = 'vd-calibration-v3';
-const CAL_NAMES = {top:'20', right:'6', bottom:'3', left:'11'};
+const CAL_KEY = 'vd-calibration-v4';
+const CAL_NAMES = {top:'12', right:'3', bottom:'6', left:'11'};
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
@@ -407,6 +416,8 @@ for (const k of ['top','right','bottom','left']) {
   const p = savedCal[k];
   if (p && [p.x, p.y].every(v => Number.isFinite(v) && v >= 0 && v <= 1)) calibration[k] = {x:p.x, y:p.y};
 }
+let overlayOffset = {x:0, y:0};
+let interactMode = 'points';
 
 function validGame(g) {
   const num = Number.isFinite;
@@ -426,7 +437,7 @@ function toggleFaceTime() { document.body.classList.toggle('facetime'); toast(do
 function wipeData() {
   if (!confirm('Einstellungen, Kalibrierung und Spielstand löschen?')) return;
   state = null;
-  try { ['vd-settings', CAL_KEY, 'vd-calibration', 'vd-calibration-v2', 'vd-game'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
+  try { ['vd-settings', CAL_KEY, 'vd-calibration', 'vd-calibration-v2', 'vd-calibration-v3', 'vd-game'].forEach(k => localStorage.removeItem(k)); } catch(e) {}
   location.reload();
 }
 
@@ -583,32 +594,24 @@ function shareCert() {
   c.width = 1080; c.height = 1440;
   const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 1080, 1440); g.addColorStop(0, col.bg1); g.addColorStop(1, col.bg2); x.fillStyle = g; x.fillRect(0, 0, 1080, 1440);
-
-  /* Wasserzeichen-Muster */
   x.save(); x.fillStyle = col.wm; x.font = '800 30px sans-serif'; x.rotate(-22 * Math.PI / 180);
   for (let y = -400; y < 1800; y += 160) for (let px = -500; px < 1500; px += 340) x.fillText('VISUAL DART · TYLER', px, y);
   x.restore();
-
   const ringG = x.createLinearGradient(60, 60, 1020, 1380); ringG.addColorStop(0, col.a); ringG.addColorStop(1, col.b);
   x.strokeStyle = ringG; x.lineWidth = 10; x.strokeRect(42, 42, 996, 1356);
   x.fillStyle = col.card; x.fillRect(96, 110, 888, 1220);
-
   x.textAlign = 'center'; x.fillStyle = col.a; x.font = 'bold 26px sans-serif';
   x.fillText(pink ? '🦄 PUMMELELFE EDITION · VISUAL DART BY TYLER' : 'VISUAL DART BY TYLER', 540, 175);
   const logoImg = $('heroLogo'); if (logoImg && logoImg.complete && logoImg.naturalWidth) x.drawImage(logoImg, 390, 205, 300, 300);
-
   x.fillStyle = col.t; x.font = 'bold 62px sans-serif'; x.fillText(isWin ? 'SIEGERURKUNDE' : 'SPIELERURKUNDE', 540, 585);
   x.fillStyle = col.a; x.font = 'bold 80px sans-serif'; x.fillText(r.name, 540, 695, 800);
   x.fillStyle = col.b; x.font = 'bold 50px sans-serif'; x.fillText(r.result, 540, 770);
-
   const box = (lbl, val, bx, by, bw) => { x.fillStyle = pink ? '#fde8f2' : '#13222b'; x.fillRect(bx, by, bw, 146); x.strokeStyle = col.a + '66'; x.lineWidth = 2; x.strokeRect(bx, by, bw, 146); x.fillStyle = col.m; x.font = 'bold 22px sans-serif'; x.fillText(lbl, bx + bw/2, by + 48); x.fillStyle = col.t; x.font = 'bold 32px sans-serif'; x.fillText(val, bx + bw/2, by + 105, bw - 24); };
   const parts = r.info.split('·').map(s => s.trim());
   box('DARTS', parts[0] || '—', 150, 830, 245); box('SCHNITT', parts[1] || '—', 417, 830, 245); box('BESTE', parts[2] || '—', 684, 830, 245);
-
   x.fillStyle = col.m; x.font = 'bold 30px sans-serif'; x.fillText(r.extra, 540, 1045); x.fillText(`${state.mode} · ${new Date().toLocaleDateString('de-DE')}`, 540, 1102);
   if (pink) { x.fillStyle = col.a; x.font = 'bold 32px sans-serif'; x.fillText('Lizenz zum Pummelelfe-Sein erteilt', 540, 1168); }
   const note = $('protoNote').value.trim(); if (note) { x.fillStyle = col.t; x.font = 'italic 30px sans-serif'; x.fillText(`„${note}“`, 540, 1245, 800); }
-
   const url = c.toDataURL('image/png'), bytes = Uint8Array.from(atob(url.split(',')[1]), ch => ch.charCodeAt(0));
   const file = new File([bytes], 'visual-dart-urkunde.png', {type:'image/png'});
   const fallback = () => { $('certImg').src = url; $('certImg').style.display = 'block'; toast('Urkunde erstellt – lang drücken zum Speichern.'); };
@@ -619,40 +622,119 @@ function copyMatchCode() { if (!state) { toast('Kein Spiel vorhanden.'); return;
 function importMatchCode() { const raw = prompt('Match-Code eines Freundes einfügen:'); if (!raw) return; try { const d = JSON.parse(decodeURIComponent(escape(atob(raw.trim())))); if (!Array.isArray(d.rows)) throw Error(); alert(`Match (${d.mode} · ${d.date}):\n` + d.rows.map(r => `${r.name}: ${r.result} (${r.info})`).join('\n')); } catch(e) { toast('Ungültiger Match-Code.'); } }
 function endGame() { if (confirm('Spiel wirklich beenden?')) { if (state && state.history.length) showProtocol(); state = null; try { localStorage.removeItem('vd-game'); } catch(e) {} wakeLock?.release(); show('home'); } }
 
-/* ---------- Eigen-Erkennung des Dartboards ---------- */
+/* ---------- Auto-Kalibrierung (12 · 3 · 11 · 6) & Live-Drag ---------- */
+function setInteractMode(m) {
+  interactMode = m;
+  $('btnDragPoints').classList.toggle('active-mode', m === 'points');
+  $('btnDragGrid').classList.toggle('active-mode', m === 'grid');
+  toast(m === 'grid' ? 'Overlay verschieben aktiv (in die Mitte ziehen).' : 'Punkte einzeln ziehen aktiv.');
+}
+function resetOverlayOffset() {
+  overlayOffset = {x:0, y:0};
+  drawOverlay();
+  toast('Overlay-Versatz zurückgesetzt.');
+}
+
 function autoDetectBoard() {
   if (!stream || !$('video').videoWidth) { toast('Bitte zuerst die Kamera starten.'); return; }
   const f = grab(), {w, h, gray} = f;
   let best = null;
-  for (let cy = Math.round(h * .28); cy <= Math.round(h * .72); cy += 12) {
-    for (let cx = Math.round(w * .28); cx <= Math.round(w * .72); cx += 12) {
-      const maxR = Math.min(cx, cy, w - cx, h - cy) * .95;
-      if (maxR < 55) continue;
-      let score = 0;
-      for (let r = Math.round(maxR * .55); r <= maxR; r += 8) {
-        let ringDiff = 0;
-        for (let a = 0; a < 360; a += 15) {
-          const rad = a * Math.PI / 180;
-          const x1 = Math.round(cx + Math.cos(rad) * (r - 5)), y1 = Math.round(cy + Math.sin(rad) * (r - 5));
-          const x2 = Math.round(cx + Math.cos(rad) * (r + 5)), y2 = Math.round(cy + Math.sin(rad) * (r + 5));
-          ringDiff += Math.abs(gray[y2 * w + x2] - gray[y1 * w + x1]);
+  for (let cy = Math.round(h * .25); cy <= Math.round(h * .75); cy += 10) {
+    for (let cx = Math.round(w * .25); cx <= Math.round(w * .75); cx += 10) {
+      const maxR = Math.min(cx, cy, w - cx, h - cy) * .96;
+      if (maxR < 50) continue;
+      for (let r = Math.round(maxR * .5); r <= maxR; r += 8) {
+        let ringScore = 0;
+        for (const [dx, dy] of [[0,-r],[r,0],[0,r],[-r,0]]) {
+          const x = Math.round(cx + dx), y = Math.round(cy + dy);
+          const inner = gray[Math.round(cy + dy * .88) * w + Math.round(cx + dx * .88)];
+          const outer = gray[Math.min(h-1, Math.round(cy + dy * 1.06)) * w + Math.min(w-1, Math.round(cx + dx * 1.06))];
+          ringScore += Math.abs(inner - outer);
         }
-        if (ringDiff > score) { score = ringDiff; best = {cx, cy, r}; }
+        if (!best || ringScore > best.score) best = {cx, cy, r, score:ringScore};
       }
     }
   }
-  if (!best) { toast('Board konnte nicht automatisch erkannt werden.'); return; }
+  if (!best) { toast('Board nicht erkannt.'); return; }
+  overlayOffset = {x:0, y:0};
   calibration = {
-    top: {x: best.cx / w, y: (best.cy - best.r) / h},
-    right: {x: (best.cx + best.r) / w, y: best.cy / h},
-    bottom: {x: best.cx / w, y: (best.cy + best.r) / h},
-    left: {x: (best.cx - best.r) / w, y: best.cy / h}
+    top:    {x: best.cx / w, y: (best.cy - best.r) / h}, // 12
+    right:  {x: (best.cx + best.r) / w, y: best.cy / h}, // 3
+    bottom: {x: best.cx / w, y: (best.cy + best.r) / h}, // 6
+    left:   {x: (best.cx - best.r) / w, y: best.cy / h}  // 11
   };
   store(CAL_KEY, calibration);
-  calStatus('Eigen-Erkennung gesetzt – Punkte bei Bedarf feinjustieren.');
+  calStatus('Auto-Kalibriert auf 12 · 3 · 11 · 6 – bei Bedarf Punkte ziehen.');
   drawOverlay();
-  toast('Dartboard automatisch erkannt!');
+  toast('Board auf 12 · 3 · 11 · 6 ausgerichtet.');
 }
+
+let dragState = null;
+function screenToNorm(clientX, clientY) {
+  const r = $('camStage').getBoundingClientRect();
+  return {x:(clientX - r.left) / r.width, y:(clientY - r.top) / r.height};
+}
+function hitCalPoint(p) {
+  let found = null, bestD = 0.065;
+  for (const [k, pt] of Object.entries(calibration)) {
+    const d = Math.hypot(pt.x + overlayOffset.x - p.x, pt.y + overlayOffset.y - p.y);
+    if (d < bestD) { bestD = d; found = k; }
+  }
+  return found;
+}
+$('camStage').addEventListener('pointerdown', e => {
+  const v = $('video'); if (!v.videoWidth) return;
+  const p = screenToNorm(e.clientX, e.clientY);
+  if (calStep) {
+    calibration[calStep] = {x: p.x - overlayOffset.x, y: p.y - overlayOffset.y};
+    calStep = null; calStatus(calPoints() ? 'Gitter prüfen und speichern.' : ''); drawOverlay();
+    return;
+  }
+  const nearPt = interactMode === 'points' ? hitCalPoint(p) : null;
+  if (nearPt) {
+    dragState = {type:'point', key:nearPt, moved:false};
+    $('camStage').setPointerCapture(e.pointerId);
+    return;
+  }
+  if (interactMode === 'grid' && Object.keys(calibration).length) {
+    dragState = {type:'grid', start:p, orig:{...overlayOffset}, moved:false};
+    $('camStage').setPointerCapture(e.pointerId);
+    return;
+  }
+  dragState = {type:'tap', p, moved:false};
+});
+$('camStage').addEventListener('pointermove', e => {
+  if (!dragState) return;
+  const p = screenToNorm(e.clientX, e.clientY);
+  if (dragState.type === 'point') {
+    dragState.moved = true;
+    calibration[dragState.key] = {x: Math.min(1, Math.max(0, p.x - overlayOffset.x)), y: Math.min(1, Math.max(0, p.y - overlayOffset.y))};
+    drawOverlay();
+  } else if (dragState.type === 'grid') {
+    dragState.moved = true;
+    overlayOffset = {x: dragState.orig.x + (p.x - dragState.start.x), y: dragState.orig.y + (p.y - dragState.start.y)};
+    drawOverlay();
+  }
+});
+$('camStage').addEventListener('pointerup', e => {
+  if (!dragState) return;
+  if (dragState.type === 'point' && dragState.moved) {
+    store(CAL_KEY, calibration);
+    calStatus('Kalibrierungspunkt angepasst.');
+  } else if (dragState.type === 'grid' && dragState.moved) {
+    for (const k of Object.keys(calibration)) {
+      calibration[k] = {x: calibration[k].x + overlayOffset.x, y: calibration[k].y + overlayOffset.y};
+    }
+    overlayOffset = {x:0, y:0};
+    store(CAL_KEY, calibration);
+    calStatus('Overlay-Position übernommen.');
+    drawOverlay();
+  } else if (dragState.type === 'tap') {
+    const h = mapPoint(dragState.p.x, dragState.p.y);
+    if (h) { stopScan(); lastFrame = grab(); propose(h, 'Manuell gesetzt'); }
+  }
+  dragState = null;
+});
 
 /* ---------- Kamera, Zoom & Auto-Erkennung ---------- */
 function setZoom(z) { settings.zoom = Math.min(3, Math.max(1, +z || 1)); store('vd-settings', settings); $('zoomSlider').value = String(settings.zoom); $('zoomLabel').textContent = settings.zoom.toFixed(1) + '×'; $('camStage').style.transform = `scale(${settings.zoom})`; drawOverlay(); }
@@ -664,7 +746,7 @@ async function startCamera() {
   try {
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Error('Kamera braucht HTTPS oder localhost.');
     stopCamera(); stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false});
-    v.srcObject = stream; await v.play(); setZoom(settings.zoom); syncPip(); s.innerHTML = '<strong>Kamera aktiv.</strong> Tippe auf „Dartboard automatisch erkennen“ oder kalibriere manuell.';
+    v.srcObject = stream; await v.play(); setZoom(settings.zoom); syncPip(); s.innerHTML = '<strong>Kamera aktiv.</strong> Auto-Kalibrieren nutzen oder Overlay verschieben.';
   } catch(e) { const msg = {NotAllowedError:'Berechtigung verweigert.', NotFoundError:'Keine Kamera gefunden.', NotReadableError:'Kamera wird bereits genutzt.'}; s.textContent = msg[e.name] || e.message; }
 }
 function stopScan() { scanKey = ''; scanCount = 0; prevFrame = null; }
@@ -673,17 +755,9 @@ function stopCamera() { stopScan(); stream?.getTracks().forEach(t => t.stop()); 
 function fitVideo() { const v = $('video'); if (v.videoWidth) { v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`; baseline = null; dartMask = null; emptyRef = null; setTimeout(drawOverlay, 60); } }
 $('video').addEventListener('loadedmetadata', fitVideo); $('video').addEventListener('resize', fitVideo);
 function setCal(k) { calStep = k; stopScan(); toast('Tippe im Bild auf: ' + CAL_NAMES[k]); }
-function calStatus(t) { const n = Object.keys(CAL_NAMES).filter(k => calibration[k]).length; $('calStatus').textContent = t || (n ? `${n}/4 Punkte gesetzt.` : 'Noch nicht kalibriert.'); }
-function screenToNorm(clientX, clientY) { const r = $('camStage').getBoundingClientRect(); return {x:(clientX - r.left) / r.width, y:(clientY - r.top) / r.height}; }
-$('camStage').addEventListener('click', e => {
-  const v = $('video'); if (!v.videoWidth) { toast('Bitte zuerst die Kamera starten.'); return; }
-  const p = screenToNorm(e.clientX, e.clientY);
-  if (calStep) { calibration[calStep] = p; calStep = null; calStatus(calPoints() ? 'Gitter prüfen und speichern.' : ''); drawOverlay(); }
-  else if (mapPoint(p.x, p.y)) { stopScan(); lastFrame = grab(); propose(mapPoint(p.x, p.y), 'Manuell gesetzt'); }
-  else toast('Wähle zuerst einen Kalibrierpunkt.');
-});
+function calStatus(t) { const n = Object.keys(CAL_NAMES).filter(k => calibration[k]).length; $('calStatus').textContent = t || (n ? `${n}/4 Punkte gesetzt (12 · 3 · 11 · 6).` : 'Noch nicht kalibriert.'); }
 function saveCalibration() { if (!mapPoint(.5, .5)) { toast('Bitte alle vier Punkte korrekt setzen.'); return; } store(CAL_KEY, calibration); calStatus('Kalibrierung gespeichert.'); }
-function resetCalibration() { calibration = {}; detectedHit = null; try { localStorage.removeItem(CAL_KEY); } catch(e) {} setApply(false); calStatus(); drawOverlay(); }
+function resetCalibration() { calibration = {}; overlayOffset = {x:0, y:0}; detectedHit = null; try { localStorage.removeItem(CAL_KEY); } catch(e) {} setApply(false); calStatus(); drawOverlay(); }
 
 const BOARD = {top:[0,-1], right:[1,0], bottom:[0,1], left:[-1,0]};
 function homography(from, to) {
@@ -691,7 +765,7 @@ function homography(from, to) {
   for (let c = 0; c < 8; c++) { let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-9) return null; [M[c], M[p]] = [M[p], M[c]]; for (let r = 0; r < 8; r++) { if (r === c) continue; const f = M[r][c] / M[c][c]; for (let k = c; k < 9; k++) M[r][k] -= f * M[c][k]; } }
   const h = M.map((row, i) => row[8] / row[i]); return (x, y) => { const w = h[6]*x + h[7]*y + 1; return [(h[0]*x + h[1]*y + h[2]) / w, (h[3]*x + h[4]*y + h[5]) / w]; };
 }
-function calPoints() { const keys = Object.keys(BOARD); if (!keys.every(k => calibration[k])) return null; const pts = keys.map(k => [calibration[k].x, calibration[k].y]); return pts.every((a, i) => { const b = pts[(i+1) % 4], c = pts[(i+2) % 4]; return (b[0]-a[0]) * (c[1]-b[1]) - (b[1]-a[1]) * (c[0]-b[0]) > 0; }) ? pts : null; }
+function calPoints() { const keys = Object.keys(BOARD); if (!keys.every(k => calibration[k])) return null; const pts = keys.map(k => [calibration[k].x + overlayOffset.x, calibration[k].y + overlayOffset.y]); return pts.every((a, i) => { const b = pts[(i+1) % 4], c = pts[(i+2) % 4]; return (b[0]-a[0]) * (c[1]-b[1]) - (b[1]-a[1]) * (c[0]-b[0]) > 0; }) ? pts : null; }
 function toBoard(px, py) { const pts = calPoints(), H = pts && homography(pts, Object.values(BOARD)); if (!H) return null; const [a, b] = H(px, py); return {a, b}; }
 function mapPoint(px, py) {
   const q = toBoard(px, py); if (!q) return null;
@@ -742,12 +816,24 @@ function applyDetectedThrow(book) {
 }
 function drawOverlay() {
   const c = $('overlay'), v = $('video'), k = window.devicePixelRatio || 1, W = v.clientWidth, H = v.clientHeight;
-  if (!W) return; c.width = W * k; c.height = H * k; const ctx = c.getContext('2d'); ctx.scale(k, k); ctx.font = 'bold 12px sans-serif';
-  const dot = (p, label, color, r) => { const x = p.x * W, y = p.y * H; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillText(label, Math.min(x + 9, W - 70), Math.max(14, y - 9)); };
+  if (!W) return; c.width = W * k; c.height = H * k; const ctx = c.getContext('2d'); ctx.scale(k, k); ctx.font = 'bold 13px sans-serif';
+  const dot = (p, label, color, r) => {
+    const x = (p.x + overlayOffset.x) * W, y = (p.y + overlayOffset.y) * H;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = color + '33'; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, Math.min(x + 11, W - 40), Math.max(16, y - 10));
+  };
   const pts = calPoints(), P = pts && homography(Object.values(BOARD), pts);
-  if (P) { ctx.strokeStyle = '#65f0b2aa'; ctx.lineWidth = 1; const line = list => { ctx.beginPath(); list.forEach(([a, b], i) => { const [x, y] = P(a, b); ctx[i ? 'lineTo' : 'moveTo'](x * W, y * H); }); ctx.stroke(); }; const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r]; for (const r of [1, .953, .629, .582, .0935, .0374]) line([...Array(73)].map((_, i) => at(i * 5, r))); for (let d = 9; d < 360; d += 18) line([at(d, .0935), at(d, 1)]); }
-  for (const [key, p] of Object.entries(calibration)) dot(p, CAL_NAMES[key], '#a56bff', 5);
-  if (detectedHit) dot({x:detectedHit.px, y:detectedHit.py}, `${detectedHit.code} (${detectedHit.score})`, '#e5c46b', 11);
+  if (P) {
+    ctx.strokeStyle = '#65f0b2bb'; ctx.lineWidth = 1.4;
+    const line = list => { ctx.beginPath(); list.forEach(([a, b], i) => { const [x, y] = P(a, b); ctx[i ? 'lineTo' : 'moveTo'](x * W, y * H); }); ctx.stroke(); };
+    const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r];
+    for (const r of [1, .953, .629, .582, .0935, .0374]) line([...Array(73)].map((_, i) => at(i * 5, r)));
+    for (let d = 9; d < 360; d += 18) line([at(d, .0935), at(d, 1)]);
+    const [cx, cy] = P(0, 0);
+    ctx.strokeStyle = '#e5c46b'; ctx.beginPath(); ctx.moveTo(cx*W - 10, cy*H); ctx.lineTo(cx*W + 10, cy*H); ctx.moveTo(cx*W, cy*H - 10); ctx.lineTo(cx*W, cy*H + 10); ctx.stroke();
+  }
+  for (const [key, p] of Object.entries(calibration)) dot(p, CAL_NAMES[key], '#a56bff', 9);
+  if (detectedHit) dot({x:detectedHit.px - overlayOffset.x, y:detectedHit.py - overlayOffset.y}, `${detectedHit.code} (${detectedHit.score})`, '#e5c46b', 12);
 }
 function changed(a, b) { const n = a.gray.length; let shift = 0, c = 0; for (let i = 0; i < n; i++) shift += b.gray[i] - a.gray[i]; shift /= n; for (let i = 0; i < n; i++) if (Math.abs(b.gray[i] - a.gray[i] - shift) > 32) c++; return c / n; }
 function tick() {
